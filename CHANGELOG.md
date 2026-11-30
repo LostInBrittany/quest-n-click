@@ -3,9 +3,10 @@
 ## 4.7.4 — 2026-11-26
 
 LOG #385: "Signposts", a patch on 4.7.3. On a computer, the tool buttons say what they are: hovering one names it in
-the sentence line, and a game with several playable characters keeps them full size. The Studio Server moves to newer
-sign-in libraries, and packing with npm 12 can no longer ship a locked archive without its lock. Nothing to change in a
-game; the upgrade notes have the details.
+the sentence line, and a game with several playable characters keeps them full size. A Bridge on Windows no longer
+misses a backup file swapped before it is read, the Studio Server moves to newer sign-in libraries, and packing with npm
+12 can no longer ship a locked archive without its lock. Nothing to change in a game; the upgrade notes have the
+details.
 
 ### Fixed
 
@@ -20,6 +21,12 @@ game; the upgrade notes have the details.
   character made every button shorter and its icon smaller (11 px tall in the demo at 1024 × 640). More than three
   visible tools now go into two columns: the demo's icons are 30 to 51 px tall from 1024 × 640 to 1920 × 1080, the bag
   giving up the width of one button. A game with only the map, pause and music buttons looks as before.
+
+- **A Bridge on Windows notices a backup file swapped before it is read (4.7.4, #564)**: `readBounded` refuses a file
+  swapped between its look and its open by comparing the two file ids, but a number `ino` is NTFS's 64-bit id rounded
+  to a double, so on a disk with large enough ids two neighbouring files could share it and the swap went unseen (the
+  release pull request's Windows job caught it on its test, #563). Both stats are now read as bigints, exact on every
+  platform.
 
 ### Changes
 

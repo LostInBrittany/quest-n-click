@@ -160,13 +160,18 @@ re-run it by hand; the weekly `prove` workflow is gone. [`CHANGELOG.md`](../../C
 ## From 4.7.3 to 4.7.4 "Signposts"
 
 Nothing to change in a game: it builds, plays and saves as on 4.7.3. 4.7.4 makes the tool buttons easier to read on a
-computer, moves the Studio Server to newer sign-in libraries, and fixes two steps of the release tooling.
+computer, fixes a check of the Bridge's backups on Windows, moves the Studio Server to newer sign-in libraries, and
+fixes two steps of the release tooling.
 
 **In a game**, on a computer: hovering a tool (the map, the pause, the music, a character to switch to) writes its name
 in the sentence line in place of "Walk to", the same text as its tooltip. In a game with several playable characters,
 more than three visible tools now stand in two columns beside the bag instead of one, so the buttons keep their size
 (the demo's icons were 11 px tall at 1024 × 640, now 30); the bag gives up the width of one button. A game with only
 the map, pause and music buttons looks as before, and a phone shows no change.
+
+**For a Bridge's host on Windows**, nothing to configure: reading a backup file now refuses, on every disk, a file
+swapped between the moment it is checked and the moment it is opened. The two file ids were compared as numbers, which round NTFS's 64-bit
+ids, so on some disks two files could look the same; they are now compared exactly.
 
 **For a Studio Server**, nothing to configure: the sign-in libraries move to `jose@6.2.18` and `openid-client@6.9.0`,
 in its versioned lock.

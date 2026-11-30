@@ -179,8 +179,9 @@ hebdomadaire `prove` a disparu. [`CHANGELOG.md`](../../CHANGELOG.md) détaille c
 ## De la 4.7.3 à la 4.7.4 « Signposts »
 
 Rien à changer dans un jeu : il se construit, se joue et se sauvegarde comme en 4.7.3. La 4.7.4 rend les boutons
-d'outils plus lisibles sur ordinateur, fait passer le Studio Server à des versions plus récentes de ses bibliothèques de
-connexion et corrige deux étapes des outils de release.
+d'outils plus lisibles sur ordinateur, corrige une vérification des sauvegardes du Bridge sous Windows, fait passer le
+Studio Server à des versions plus récentes de ses bibliothèques de connexion et corrige deux étapes des outils de
+release.
 
 **Dans un jeu**, sur ordinateur : survoler un outil (la carte, la pause, la musique, un personnage à incarner) écrit son
 nom dans la ligne de phrase à la place de « Aller vers », le même texte que son infobulle. Dans un jeu à plusieurs
@@ -188,6 +189,11 @@ personnages jouables, plus de trois outils visibles se rangent désormais sur de
 et les boutons gardent leur taille (les icônes de la démo faisaient 11 px de haut en 1024 × 640, 30 maintenant) ; le
 sac cède la largeur d'un bouton. Un jeu qui n'a que les boutons carte, pause et musique reste tel quel, et rien ne
 change sur un téléphone.
+
+**Pour l'hébergeur d'un Bridge sous Windows**, rien à configurer : la lecture d'un fichier de sauvegarde refuse
+désormais, sur tous les disques, un fichier échangé entre le moment où il est vérifié et celui où il est ouvert. Les deux identifiants de fichier étaient
+comparés comme des nombres, qui arrondissent les identifiants 64 bits de NTFS, si bien que sur certains disques deux
+fichiers pouvaient sembler identiques ; ils sont maintenant comparés exactement.
 
 **Pour un Studio Server**, rien à configurer : les bibliothèques de connexion passent à `jose@6.2.18` et
 `openid-client@6.9.0`, dans son verrou versionné.

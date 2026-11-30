@@ -9832,10 +9832,16 @@ override breaks the PWA precache; `keyOf` in the Open Badges verifier, which rea
   Bump hono from 4.13.12 to 4.13.18), #551 (Release: next mark rewrites the wiki's generated sources too, so the pages
   match them (#550)), #558 (Dependencies (#557): the minor-and-patch group, with Playwright's image and the Studio
   Server's lock), #560 (Engine (#559): the tools name themselves in the sentence line under a mouse), #562 (Engine
-  (#561): on a computer, more than three tools go into two columns).
+  (#561): on a computer, more than three tools go into two columns), and after the release pull request's first
+  run #565 (Bridge (#564): readBounded compares the file ids as bigints), merged into `release/4.7.4`.
 - **Fragments**: 5 assembled by `npm run release -- prepare 4.7.4`, on main at `d433f7dd`: `546-shrinkwrap-loud`,
-  `550-next-mark-wiki-data`, `557-minor-and-patch`, `559-tool-names-on-hover`, `561-desk-tools-two-columns`; no
-  `### Release` line.
+  `550-next-mark-wiki-data`, `557-minor-and-patch`, `559-tool-names-on-hover`, `561-desk-tools-two-columns`; then
+  `564-bigint-ino`, assembled with `npm run changes -- --assemble --version=4.7.4` and moved by hand from the
+  `Unreleased` section it opened into 4.7.4's; no `### Release` line.
+- **The Windows fix (#564)**: the release pull request's `windows` job failed on `readBounded`'s swap test, unchanged
+  since October and green on 4.7.3's pull request. A number `ino` is NTFS's 64-bit file id rounded to a double, so two
+  neighbouring files can share it, depending on the runner's disk: a rerun passed, the bug stayed. The stats are now
+  read as bigints, pinned by a test that makes every number `ino` the same.
 - **Upgrade notes**: "From 4.7.3 to 4.7.4" in `install.upgrade-notes-4-7`, both languages, appended by `prepare` from
   the release's CHANGELOG bullets, to rewrite for a reader upgrading.
 - **Reviews**: folded by `prepare` from `changes/550-next-mark-wiki-data.acks.json`,
