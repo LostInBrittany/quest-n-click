@@ -26,6 +26,7 @@ map: {
 | `music` | La musique de la carte. |
 | `vehicles` | `{ car, plane, pin, news, dot }` : des images qui remplacent, sur la carte, les icônes de l'habillage (`dot` : le jeton de `pins: 'dots'`). |
 | `pins` | `'faces'` (par défaut), `'hidden'` ou `'dots'` : comment les lieux sont marqués sur la carte ([plus bas](#bare-pins)). |
+| `joined` | `'row'` (par défaut) ou `'bubble'` : comment les lieux qui rejoignent une épingle sont montrés ([plus bas](#bubble)). |
 
 Le validateur veut que la région de départ, la salle et la région de chaque lieu, et le parent de chaque région
 existent.
@@ -77,6 +78,33 @@ places: {
 
 Le validateur veut que le lieu de l'épingle existe, dans la même région, et qu'il n'en rejoigne pas lui-même un autre
 (et refuse un lieu qui se rejoint lui-même). Une épingle qui n'a qu'un lieu s'affiche comme avant.
+
+<a name="bubble"></a>
+<!-- applies: next.. since next -->
+
+## Une bulle de choix pour une épingle chargée
+
+Chaque lieu qui rejoint une épingle y ajoute un visage : une ville de trois ou quatre lieux fait une épingle large qui
+couvre ses voisines, pire encore sur un téléphone. `joined: 'bubble'` garde chaque épingle à la taille d'un visage.
+Une épingle qui a deux lieux ouverts ou plus montre un seul visage (le `portrait` du lieu de l'épingle quand il est
+ouvert et en a un, sinon celui du premier lieu ouvert) et un petit badge avec le nombre de lieux ; son « ! » s'affiche
+quand l'un d'eux a une nouveauté, et elle est « ici » quand le héros est dans l'un d'eux. Un tap ouvre une bulle à
+côté de l'épingle, au-dessus ou en dessous quand la place manque, toujours dans la carte : une ligne par lieu ouvert,
+avec son portrait (ou l'icône d'épingle), son nom et son « ! », le lieu actuel marqué. Chaque ligne est un bouton d'au
+moins 44 px de haut et y emmène comme un visage (le même trajet, aucun voyage à l'intérieur de la ville). Un tap hors
+de la bulle, un second tap sur l'épingle, Échap ou le bouton retour de la carte la ferme ; le focus clavier va sur sa
+première ligne, les flèches passent d'une ligne à l'autre, et Échap rend le focus à l'épingle. Les lecteurs d'écran
+entendent l'épingle comme la ville et son nombre (`Nantes (4)`), chaque ligne comme son lieu.
+
+Une épingle qui n'a qu'un lieu ouvert est une épingle ordinaire : une ville ne montre son badge qu'une fois un deuxième
+lieu débloqué. La liste « Où aller ? » est la même. Avec `pins: 'dots'`, l'épingle est un seul jeton avec le badge (ou
+le héros qui s'y tient) ; avec `pins: 'hidden'`, c'est une seule zone transparente sans badge, puisque le dessin montre
+le lieu, et la même bulle. Par défaut, `joined: 'row'` garde les visages côte à côte. Le validateur refuse une autre
+valeur. Pure présentation : les règles, les sauvegardes et le solveur ne la voient pas.
+
+```ts
+map: { start: 'france', joined: 'bubble', regions: { … }, places: { … } },
+```
 
 <a name="regions"></a>
 <!-- applies: 4.7.0.. since 4.7.0 -->

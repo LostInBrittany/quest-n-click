@@ -146,6 +146,19 @@ body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .mapview .pin.dots:hover .dot, .mapview .pin.dots:focus-visible .dot, .mapview .pin.dots .facebtn:hover .dot, .mapview .pin.dots .facebtn:focus-visible .dot { transform: scale(1.2); box-shadow: 0 0 0 2px #ffd84d, 0 0 10px 6px rgba(255, 184, 77, .95), 0 0 22px 10px rgba(255, 150, 40, .45); }
 .mapview .pin.dots:hover img.dot, .mapview .pin.dots:focus-visible img.dot, .mapview .pin.dots .facebtn:hover img.dot, .mapview .pin.dots .facebtn:focus-visible img.dot { box-shadow: none; filter: drop-shadow(0 0 2px #ffd84d) drop-shadow(0 0 5px rgba(255, 184, 77, .9)) drop-shadow(0 2px 1px rgba(0, 0, 0, .55)); }
 .mapview .pin.dots .news { right: -5%; top: -45%; width: 50%; }
+/* A pin's places as a bubble (`map.joined: 'bubble'`, next, #569): one face with a count badge, and the bubble of rows. */
+.mapview .pin .facewrap { position: relative; display: block; }
+.mapview .pin .count { position: absolute; right: -14%; bottom: -8%; min-width: 1.6em; padding: 0 .3em; box-sizing: border-box; border-radius: 1em; background: #ffd84d; color: #1b1426; border: 2px solid #1b1426; font-family: var(--font-ui); font-weight: bold; line-height: 1.4; text-align: center; pointer-events: none; }
+.mapview .pin.dots .count { right: 2%; bottom: 2%; }
+.mapview .mapbubble { position: absolute; left: 50%; top: 50%; z-index: 30; display: flex; flex-direction: column; gap: 2px; width: max-content; max-width: min(70%, 22em); max-height: calc(100% - 8px); overflow-y: auto; box-sizing: border-box; padding: 4px; background: rgba(20, 12, 30, .94); border: 2px solid #6a5a8a; border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, .6); }
+.mapview .mapbubble .bubrow { display: flex; align-items: center; gap: .5em; min-height: 44px; padding: 4px .6em 4px 4px; border: 0; border-radius: 5px; background: none; color: #7fd4ff; text-shadow: 2px 2px 0 #000; font: inherit; font-family: var(--font-ui); text-align: left; cursor: pointer; }
+.mapview .mapbubble .bubrow:hover, .mapview .mapbubble .bubrow:focus-visible { background: rgba(127, 212, 255, .15); outline: none; }
+.mapview .mapbubble .bubrow.here { color: #ffd84d; }
+.mapview .mapbubble .bubrow .face { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; background: #1b1426; object-fit: cover; box-sizing: border-box; }
+.mapview .mapbubble .bubrow.here .face { border-color: #ffd84d; }
+.mapview .mapbubble .bubrow .name { flex: 1; }
+.mapview .mapbubble .bubrow .news { flex: none; height: 1.4em; width: auto; }
+.mapview .mapbubble .bubrow .bang { flex: none; color: #ffd84d; }
 .mapview .standing { position: absolute; transform: translate(-50%, -100%); z-index: 5; pointer-events: none; }
 .mapview .standing img { display: block; height: 100%; width: auto; position: relative; }
 .mapview .standing .news { position: absolute; left: 80%; top: -12%; height: 42%; width: auto; animation: bob 1s ease-in-out infinite; }
