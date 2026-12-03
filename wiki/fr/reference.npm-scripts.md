@@ -542,7 +542,7 @@ Lance `test:node` : les tests Node du moteur et des outils et ceux du jeu choisi
 
 Les tests d’images et de la chaîne d’assets qui passent par Python (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`, `tests/talk-tools.test.ts`).
 
-- Lance : `vitest run tests/pixel.test.ts tests/studio-assets.test.ts tests/talk-tools.test.ts`
+- Lance : `vitest run tests/pixel.test.ts tests/studio-assets.test.ts tests/talk-tools.test.ts tests/stack-assets.test.ts`
 
 <a name="test-coverage"></a>
 
@@ -615,7 +615,7 @@ Un ensemble de mutation (4.1.16) : l’enveloppe et le `h0` d’une course, l’
 
 La suite unitaire sans les tests liés à Python (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`, `tests/talk-tools.test.ts`) ni ceux qui saturent le processeur (les fichiers de `test:heavy`) ; `npm run check` la lance, les lourds tournent la nuit.
 
-- Lance : `npm run test:unit -- --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/talk-tools.test.ts`
+- Lance : `npm run test:unit -- --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/talk-tools.test.ts --exclude tests/stack-assets.test.ts`
 
 <a name="test-unit"></a>
 

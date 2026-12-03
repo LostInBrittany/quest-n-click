@@ -13,6 +13,7 @@ import { textSwitchChecks } from './validate/text-switches';
 import { seenTracker } from './validate/seen';
 import { checkpointChecks } from './validate/checkpoints';
 import { langImageChecks } from './validate/lang-images';
+import { imageCheck, stackChecks } from './validate/stacks';
 import { type VoiceCheckOptions, voiceValueChecks } from './validate/voices';
 import { listId, listText } from '../core/list-lines';
 import { condFlags } from '../core/cond';
@@ -146,9 +147,7 @@ export function validate(gameIn: GameDef, layouts: Record<string, Layout>, opts:
 
   // ------------------------------------------------------------ images
   const images = opts.assets?.images;
-  const img = (id: Id | undefined, where: string) => {
-    if (id && images && !images[id]) err(where, `image not found: "${id}"`);
-  };
+  const img = imageCheck(game, images, err);
 
   // ------------------------------------------------------------ text
   const text = (t: string | undefined, where: string) => {
@@ -667,6 +666,7 @@ export function validate(gameIn: GameDef, layouts: Record<string, Layout>, opts:
       for (const id of Array.isArray(v) ? v : [v]) img(id, `skin.icons.${k}`);
   }
   langImageChecks(game, { img, err, warn, locales: opts.locales });
+  stackChecks(game, { err, images, flagsRead });
   if (game.audio?.maxDecodedMB !== undefined && !(game.audio.maxDecodedMB > 0))
     err('audio.maxDecodedMB', `a number of MB above 0 (got ${String(game.audio.maxDecodedMB)})`);
   for (const [id, sc] of Object.entries(game.audio?.scores ?? {}))

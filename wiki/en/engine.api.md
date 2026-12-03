@@ -234,7 +234,7 @@ npm run wiki -- generate engine.api
 | `ExtensionHashes` | `interface { trusted, commands, minigames, plugins }` | public | What `compileIR` is told of the trusted code: its hash (`hashSources` over the extension files, given by the build or a tool; '' when unknow |
 | `ExternalEntry` | `interface { id, sequence, signal, source, receivedAt, playerId, … 2 more }` | public | What a session keeps of a signal from outside (4.1.1): its id and sequence on the Bridge, the signal, the source and when it arrived. Never  |
 | `FLOOR` | `number` | public | Default floor bottom (logical y), when the layout doesn't give `floor`. |
-| `GameDef` | `interface { schemaVersion, id, title, lang, saveVersion, renderer, … 37 more }` | public | The whole game as written: verbs, characters, items, rooms, rules, audio, skin, budgets, migrations and texts. |
+| `GameDef` | `interface { schemaVersion, id, title, lang, saveVersion, renderer, … 38 more }` | public | The whole game as written: verbs, characters, items, rooms, rules, audio, skin, budgets, migrations and texts. |
 | `GameIR` | `interface { schema, engine, gameId, world, rooms, entities, … 7 more }` | public | The intermediate representation of a game (schema 1): its logic as plain data, the provenance of its ids, the trusted extensions by name, an |
 | `GameRules` | `interface { fallbacks, kinds, on }` | public | The rules shared by every room: fallback responses per verb, reactions by kind, rules valid everywhere. |
 | `GameSource` | `type GameSource = GameDef` | public | A game as its sources write it: a `GameDef` before compilation. |
@@ -307,6 +307,7 @@ npm run wiki -- generate engine.api
 | `SpeedrunTrigger` | `type SpeedrunTrigger = SemanticTrigger` | public | A category's start or finish: a semantic trigger. |
 | `SpeedrunWorldPolicy` | `interface { policy, mode, fixedSeed, codeWheel }` | public | Which world a category's runs are played in (4.1.16, D29, ADR 0019): `story` (no logical variation), `fixed` (the published `fixedSeed`), `r |
 | `SpriteSet` | `type SpriteSet = Record<string, Id[]>` | public | A set of images for a character: pose → list of images (looped). |
+| `StackDef` | `interface { layers }` | public | An image stacked from layers whose names come from flags: a player-made avatar, a costume shown on a portrait. Each layer is an image id in  |
 | `StageDef` | `interface { layers, lights, emitters, transition, links }` | public | What a room shows beyond its backdrop: layers, lights, particles, its transition and the logic of its walk links. |
 | `StageLayer` | `interface { id, image, role, visible }` | public | A picture of the room: `backdrop` behind everything, `scenery` among the characters (depth from its layout `z`), `foreground` in front of th |
 | `STORY_SEED` | `string` | public | The seed of the author's world: no variation, every dimension at its story value. |

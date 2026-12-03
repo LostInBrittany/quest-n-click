@@ -345,6 +345,11 @@ export function renderInv(app: App) {
       b.onpointerenter = (e) => {
         if (e.pointerType === 'mouse' && !app.engine.busy) app.sentence(id);
       };
+    } else {
+      // A stacked icon (next, #575) changes with the flags under the same id.
+      const im = b.querySelector('img');
+      const url = app.bank.img(it?.icon ?? id);
+      if (im && im.getAttribute('src') !== url) im.src = url;
     }
     b.tabIndex = 0;
     b.removeAttribute('aria-hidden');

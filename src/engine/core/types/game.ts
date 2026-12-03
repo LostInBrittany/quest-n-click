@@ -121,6 +121,18 @@ export interface PlaceDef {
   newsAt?: [number, number];
 }
 
+/**
+ * An image stacked from layers whose names come from flags: a player-made avatar, a costume shown on a portrait. Each
+ * layer is an image id in which `{flag}` stands for the flag's value (`'doodle/hair-{avatar_hair}-{avatar_colour}'`); a
+ * layer is left out while one of its flags is unset, false, empty or `'none'` (or holds anything but letters, digits,
+ * `_` and `-`). The layers are drawn bottom first, each over the whole canvas, the size of the first one drawn: draw
+ * them on one canvas, aligned (the asset step keeps their full canvas, untrimmed). Since (next, #575).
+ * @public
+ */
+export interface StackDef {
+  layers: string[];
+}
+
 /** The travel map: its regions, its places and the region shown first. @public */
 export interface MapDef {
   regions: Record<Id, MapRegion>;
@@ -271,6 +283,11 @@ export interface GameDef {
   verbs: VerbDef[];
   characters: Record<Id, CharacterDef>;
   items: Record<Id, ItemDef>;
+  /**
+   * Images stacked from layers whose names come from flags (next, #575), by id: the id is used wherever an image id
+   * is (an item's `icon`, a `portrait`, a prop's `img`…), and the player composes it from the state when drawing it.
+   */
+  stacks?: Record<Id, StackDef>;
   rooms: RoomDef[];
   map?: MapDef;
   rules: GameRules;

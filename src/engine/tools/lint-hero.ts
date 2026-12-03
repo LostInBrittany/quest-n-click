@@ -4,7 +4,9 @@
 // - `hero-looks-default` (info): two or more values a `set` writes for a flag the hero's variants read match none of
 //   them, so those heroes look the same, the written one. One such value is the usual design (the written look is a
 //   hero of its own); two is a typo in a variant's `if` or a variant not written yet.
-// - the flags shown (`shownFlags`): read by a variant or a switch, so `action-dead` does not call their `set` dead.
+// - the flags shown (`shownFlags`): read by a variant, a switch or a stacked image's layer (next, #575), so
+//   `action-dead` does not call their `set` dead.
+import { layerFlags } from '../core/stacks';
 import { check, condFlags } from '../core/cond';
 import { parseText } from '../core/text-switch';
 import type { GameDef, GameState, Value } from '../core/types';
@@ -16,6 +18,8 @@ export function shownFlags(game: GameDef): Set<string> {
   const out = new Set<string>();
   for (const c of Object.values(game.characters)) for (const v of c.variants ?? []) condFlags(v.if, out);
   for (const { text } of textPaths(game)) for (const s of parseText(text).switches) out.add(s.flag);
+  // A stacked image's layers name flags (next, #575): what the player sees reads them.
+  for (const s of Object.values(game.stacks ?? {})) for (const l of s.layers) layerFlags(l).forEach((f) => out.add(f));
   return out;
 }
 

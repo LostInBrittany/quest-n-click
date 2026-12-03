@@ -20,6 +20,7 @@ import type { Cmd, GameDef, Id, Layout, RoomDef } from './types';
 import { stageImages } from './stage';
 import { voiceBase } from './voice-key';
 import { imageVariants } from './lang-images';
+import { stackFiles } from './stacks';
 
 export type AssetKind = 'img' | 'sfx' | 'music' | 'voice' | 'video';
 export interface AssetManifestLike {
@@ -315,8 +316,12 @@ export function assetGraph(
   for (const m of Object.values(a.voicesByLang ?? {})) for (const f of Object.values(m)) offline.add(`voice:${f}`);
   // An image drawn in another's place in a language (`i18n.images`): each scope that needs the source caches every
   // variant too, so a player who switches language (offline, even) finds them.
+  // A stacked image (next, #575) is no file: where it is shown, every file of the manifest its layers can name.
+  const manifestIds = Object.keys(opts.manifest?.images ?? {});
   const variants = (keys: Iterable<string>) => {
     const out = new Set(keys);
+    for (const [id, def] of Object.entries(game.stacks ?? {}))
+      if (out.delete(`img:${id}`)) for (const f of stackFiles(def, manifestIds)) out.add(`img:${f}`);
     for (const k of out) if (k.startsWith('img:')) for (const v of imageVariants(game, k.slice(4))) out.add(`img:${v}`);
     return [...out].sort();
   };

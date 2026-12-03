@@ -98,6 +98,7 @@
   "SpeedrunTrigger",
   "SpeedrunWorldPolicy",
   "SpriteSet",
+  "StackDef",
   "StageDef",
   "StageLayer",
   "TalkTopic",

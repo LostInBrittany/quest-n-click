@@ -136,6 +136,8 @@ export function presentationOf(game: CompiledGame | GameDef, manifest: unknown =
             places: each(g.map.places, (x) => pick(x, ['pos', 'portrait', 'vehicle', 'newsAt'])),
           }
         : undefined,
+      // The stacked images (next, #575), only when there are some: a game without any keeps the hash it had.
+      ...(g.stacks ? { stacks: g.stacks } : {}),
       // Only when a choice has a card image: a game without one keeps the hash it had.
       ...(cards.length ? { choiceImages: cards } : {}),
       // Only when a choice is shown full screen (4.6.0): the same for a game without one.

@@ -8,6 +8,7 @@ import type { CustomCommands } from '../core/custom';
 import type { GameFingerprint } from '../core/fingerprint';
 import type { RevisionGuard } from './revision';
 import { AssetBank, type AssetManifest } from './assets';
+import { StackPainter } from './stacks';
 import { Audio } from './audio';
 import { FONT_PIXEL, FONT_UI, fontStack } from './fonts';
 import { RoomView } from './room';
@@ -108,6 +109,8 @@ export interface AppOptions {
 export class App {
   readonly engine: Engine;
   readonly bank: AssetBank;
+  /** @internal The stacked images' painter (next, #575): read by the bank, replaced in tests. */
+  readonly stacks: StackPainter;
   readonly audio: Audio;
   readonly game: GameDef;
   /** The world link (4.1.1, dom/reality-ui.ts), when the game declares `reality`. */
@@ -312,6 +315,18 @@ export class App {
     this.bank.signal = this.aborter.signal; // a warm-up ends with the player (4.1.7)
     // The images of the language being played (`i18n.images`): drawn in their sources' place everywhere.
     this.bank.swap = langImages(o.game, o.languages?.current) ?? {};
+    // The stacked images (next, #575): composed from the flags; a new one ready redraws the bag and the room.
+    this.stacks = new StackPainter(
+      this.bank,
+      () => this.game.stacks,
+      () => this.engine?.state?.flags,
+    );
+    this.stacks.onReady = () => {
+      if (this.aborter.signal.aborted || !this.engine?.state) return;
+      this.renderInv();
+      if (this.view?.room) this.view.redraw();
+    };
+    if (o.game.stacks) this.bank.stacks = this.stacks;
     // `?music=mix|stems` forces the single mix or the director's stems (tests, the Studio); else the device decides.
     const musicMode = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('music') : null;
     this.audio = new Audio(
@@ -369,6 +384,12 @@ export class App {
     // A flag can switch a character's variant (a costume, a prop): redraw at once, not after the conversation (#316).
     this.engine.journal.subscribe((e) => {
       if (e.kind === 'flagChanged' && this.view.room) this.view.redraw();
+      // A stacked image (next, #575) can change with any flag: each is composed now (a portrait shown next finds it
+      // ready), and the bag redrawn.
+      if (e.kind === 'flagChanged' && this.game.stacks) {
+        for (const id of Object.keys(this.game.stacks)) this.stacks.url(id);
+        this.renderInv();
+      }
     });
     this.engine.digestOn = true;
     // The world's clock on the frames, loaded only by a game that has routes (4.6.0): the others' first visit stays as it was.
