@@ -20,6 +20,12 @@ export function onKey(app: App, e: KeyboardEvent) {
       dim.remove();
       return;
     }
+    // The bubble of a map pin's places (next, #569) closes first, wherever the focus is.
+    const bubble = app.scene.querySelector<HTMLElement>('.overlay.mapview .mapbubble');
+    if (bubble) {
+      bubble.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      return;
+    }
     const mapBack = app.side.querySelector<HTMLButtonElement>(
       '.mapview ~ * .choice.gl, .choices .choice.gl:last-child',
     );

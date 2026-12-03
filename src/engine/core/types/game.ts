@@ -134,6 +134,15 @@ export interface MapDef {
    * side. The "Where to?" list is the same in every case.
    */
   pins?: 'faces' | 'hidden' | 'dots';
+  /**
+   * How the places that join one pin (`joins`) are shown (next, #569): `row` (the default) puts their faces side by side
+   * on the pin, which widens; `bubble` keeps a pin with several open places the size of one: one face (the host's
+   * `portrait`, else the first open place's) with a count badge, its "!" when any of them has news, "here" when the hero
+   * is at any of them. A tap opens a bubble beside the pin with a row per open place (its portrait or the pin icon, its
+   * name, its "!", the current one marked), each row travelling there. With `pins: 'dots'` the pin is one dot with the
+   * badge; with `pins: 'hidden'` one transparent spot, no badge. A pin with one open place is an ordinary pin.
+   */
+  joined?: 'row' | 'bubble';
 }
 
 // ---------------------------------------------------------------------------

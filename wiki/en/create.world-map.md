@@ -25,6 +25,7 @@ map: {
 | `music` | The map's music. |
 | `vehicles` | `{ car, plane, pin, news, dot }`: images that replace the skin's icons on the map (`dot`: the token of `pins: 'dots'`). |
 | `pins` | `'faces'` (the default), `'hidden'` or `'dots'`: how the places are marked on the map ([below](#bare-pins)). |
+| `joined` | `'row'` (the default) or `'bubble'`: how the places that join one pin are shown ([below](#bubble)). |
 
 The validator wants the start region, each place's room and region, and each region's parent to exist.
 
@@ -71,6 +72,32 @@ places: {
 
 The validator wants the pin's place to exist, in the same region, and not to join another itself (and refuses a place
 that joins itself). A pin with one place renders as before.
+
+<a name="bubble"></a>
+<!-- applies: next.. since next -->
+
+## A choice bubble for a crowded pin
+
+Each joined place adds a face to its pin, so a city of three or four places makes a wide pin that covers its
+neighbours, worse on a phone. `joined: 'bubble'` keeps every pin the size of one face. A pin with two or more open
+places shows one face (the pin's own place's `portrait` when it is open and has one, else the first open place's) and a
+small badge with the number of places; its "!" shows when any of them has news, and it is "here" when the hero is at
+any of them. A tap opens a bubble beside the pin, above it or below when there is no room, always inside the map: one
+row per open place, with its portrait (or the pin icon), its name and its "!", the current place marked. Each row is a
+button at least 44 px tall and travels there as a face does (the same route, no journey within the city). A tap
+outside the bubble, a second tap on the pin, Escape or the map's back button closes it; the keyboard focus goes to its
+first row, the arrow keys move between rows, and Escape gives the focus back to the pin. Screen readers hear the pin as
+the city and its count (`Nantes (4)`), each row as its place.
+
+A pin with one open place is an ordinary pin, so a city shows its badge only once a second place is unlocked. The
+"Where to?" list is the same. With `pins: 'dots'`, the pin is one dot with the badge (or the hero standing there); with
+`pins: 'hidden'`, it is one transparent spot without a badge, since the drawing shows the place, and the same bubble.
+The default, `joined: 'row'`, keeps the faces side by side. The validator refuses another value. Presentation only:
+rules, saves and the solver do not see it.
+
+```ts
+map: { start: 'france', joined: 'bubble', regions: { … }, places: { … } },
+```
 
 <a name="regions"></a>
 <!-- applies: 4.7.0.. since 4.7.0 -->

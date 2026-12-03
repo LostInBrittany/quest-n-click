@@ -3,7 +3,7 @@
 import { check } from '../core/cond';
 import { must } from '../core/must';
 import type { GameState, Id, MapDef, PlaceDef } from '../core/types';
-import { roving } from './a11y';
+import { roving, trapFocus } from './a11y';
 import { el, esc, sleep } from './app-shared';
 import type { App } from './app';
 
@@ -63,6 +63,8 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
   // hero standing on the current place.
   const dots = map.pins === 'dots';
   const bare = dots || map.pins === 'hidden';
+  // The places of one pin (`joins`) as a bubble (next, #569): the pin keeps one face's size and opens a list.
+  const joinedBubble = map.joined === 'bubble';
   const posOf = (q: PlaceDef) => (q.joins ? (map.places[q.joins]?.pos ?? q.pos) : q.pos);
   // The hero standing on the current place (`dots` only): the character the player plays now, their first `idle`
   // frame as the room paints it. Without an idle frame, the place keeps its dot.
@@ -84,7 +86,19 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
     layer.append(s);
     standing = s;
   };
+  // The open bubble, if any: its pin, and what closes it (the focus trap, the arrow keys, the tap outside).
+  let bubble: { el: HTMLElement; pin: HTMLElement; off: () => void } | undefined;
+  const closeBubble = (refocus = false) => {
+    if (!bubble) return;
+    const { el: b, pin: p, off } = bubble;
+    bubble = undefined;
+    off();
+    b.remove();
+    p.setAttribute('aria-expanded', 'false');
+    if (refocus) p.focus({ preventScroll: true });
+  };
   const cleanup = () => {
+    closeBubble();
     app.choosing = false;
     ov.remove();
     list.remove();
@@ -98,6 +112,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
   return new Promise<Id | null>((resolve) => {
     let svg: SVGSVGElement;
     const draw = () => {
+      closeBubble();
       ov.innerHTML = '';
       list.innerHTML = '';
       const R = must(map.regions[region], `map region ${region}`);
@@ -195,15 +210,43 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
           n > 1
             ? ` style="width:${fw}%;${i ? `margin-left:${-0.4 * fw}%;` : ''}position:relative;z-index:${n - i}"`
             : '';
+        const wide = n > 1 && !(joinedBubble && members.length > 1);
         const needle =
           pin && !bare
-            ? `<img class="needle" src="${app.bank.img(pin)}" alt=""${n > 1 ? ` style="width:${0.4 * fw}%"` : ''}>`
+            ? `<img class="needle" src="${app.bank.img(pin)}" alt=""${wide ? ` style="width:${0.4 * fw}%"` : ''}>`
             : '';
         const isHere = members.some(([id]) => id === here);
         const news = members.some(([, p]) => (p.news ? check(p.news, state) : false));
-        const cls = 'pin' + (bare ? ' bare' : '') + (dots ? ' dots' : '') + (isHere ? ' here' : '');
+        const grouped = joinedBubble && members.length > 1;
+        const cls =
+          'pin' + (bare ? ' bare' : '') + (dots ? ' dots' : '') + (grouped ? ' grouped' : '') + (isHere ? ' here' : '');
         let b: HTMLElement;
-        if (members.length === 1) {
+        let width = size * 1.1 * (1 + 0.6 * (n - 1));
+        if (grouped) {
+          // Several places as a bubble (next, #569): one button the size of a one-face pin, one face (the host's
+          // portrait when it is open and has one, else the first open place's that has one, else the pin icon) or one
+          // spot, and the count of places (no badge on `hidden`, which draws nothing). A tap opens the bubble.
+          width = size * 1.1;
+          const hostName = (map.places[host] ?? members[0]![1]).name;
+          b = el('button', cls);
+          b.setAttribute('aria-label', `${hostName} (${members.length})`);
+          b.setAttribute('aria-haspopup', 'dialog');
+          b.setAttribute('aria-expanded', 'false');
+          const first = (p: PlaceDef) => ([] as Id[]).concat(p.portrait ?? [])[0];
+          const hostOpen = members.find(([id]) => id === host);
+          const img = (hostOpen && first(hostOpen[1])) ?? members.map(([, p]) => first(p)).find((x) => x) ?? pin;
+          const count = map.pins === 'hidden' ? '' : `<span class="count">${members.length}</span>`;
+          const one = bare
+            ? `<span class="face">${mark(isHere ? (here as Id) : host)}</span>`
+            : img
+              ? `<img class="face" src="${app.bank.img(img)}" alt="">`
+              : '<span class="face"></span>';
+          b.innerHTML = `<span class="facewrap">${one}${count}</span>${needle}`;
+          const fontSize = `${Math.max(9, Math.round(app.sw * 0.016))}px`;
+          const c = b.querySelector<HTMLElement>('.count');
+          if (c) c.style.fontSize = fontSize;
+          b.onclick = () => (bubble?.pin === b ? closeBubble(true) : openBubble(b, hostName, members));
+        } else if (members.length === 1) {
           // One place: the pin is its button, as before.
           const [id, p] = members[0]!;
           b = el('button', cls);
@@ -232,7 +275,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
           b.append(row);
           b.insertAdjacentHTML('beforeend', needle);
         }
-        Object.assign(b.style, { left: `${at[0]}%`, top: `${at[1]}%`, width: `${size * 1.1 * (1 + 0.6 * (n - 1))}%` });
+        Object.assign(b.style, { left: `${at[0]}%`, top: `${at[1]}%`, width: `${width}%` });
         // Where the hero stands (`dots`), the spot's "!" goes beside their head.
         if (dots && isHere) stand(at, false, news);
         if (news && newsImg && !(dots && isHere && idle))
@@ -304,6 +347,55 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
       };
       list.append(back);
       queueMicrotask(() => list.querySelector<HTMLElement>('.choice')?.focus({ preventScroll: true }));
+    };
+    // The bubble of a pin's places (next, #569): a row per open place, anchored to the pin and kept inside the map.
+    // Focus goes to its first row; Escape closes it and gives the focus back to the pin; a tap outside closes it.
+    const openBubble = (b: HTMLElement, name: string, members: readonly [Id, PlaceDef][]) => {
+      closeBubble();
+      const box = el('div', 'mapbubble');
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', name);
+      box.style.fontSize = `${Math.max(12, Math.round(app.sw * 0.022))}px`;
+      for (const [id, p] of members) {
+        const row = el('button', 'bubrow' + (id === here ? ' here' : ''));
+        row.setAttribute('aria-label', p.name);
+        if (id === here) row.setAttribute('aria-current', 'true');
+        const img = ([] as Id[]).concat(p.portrait ?? [])[0] ?? pin;
+        const news = p.news ? check(p.news, state) : false;
+        row.innerHTML =
+          (img ? `<img class="face" src="${app.bank.img(img)}" alt="">` : '') +
+          `<span class="name">${esc(p.name)}</span>` +
+          (news
+            ? newsImg
+              ? `<img class="news" src="${app.bank.img(newsImg)}" alt="">`
+              : '<span class="bang">!</span>'
+            : '');
+        row.onclick = () => {
+          closeBubble();
+          void go(id);
+        };
+        box.append(row);
+      }
+      layer.append(box);
+      placeBubble(box, b, layer);
+      const release = trapFocus(box, { onEscape: () => closeBubble(true), restore: false });
+      const unrove = roving(box, '.bubrow');
+      const outside = (e: Event) => {
+        const t = e.target as Node | null;
+        if (t && (box.contains(t) || b.contains(t))) return;
+        closeBubble();
+      };
+      document.addEventListener('pointerdown', outside, true);
+      b.setAttribute('aria-expanded', 'true');
+      bubble = {
+        el: box,
+        pin: b,
+        off: () => {
+          release();
+          unrove();
+          document.removeEventListener('pointerdown', outside, true);
+        },
+      };
     };
     const go = async (id: Id) => {
       if (id === here) {
@@ -406,6 +498,24 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
     };
     draw();
   });
+}
+
+/**
+ * Puts the bubble of a pin's places (next, #569) above its pin, or below when there is no room above, centred on it and
+ * kept inside the map's layer (4 px from its edges). Without a layout (no size), the CSS place stands.
+ */
+function placeBubble(box: HTMLElement, pin: HTMLElement, layer: HTMLElement) {
+  const L = layer.getBoundingClientRect(),
+    P = pin.getBoundingClientRect(),
+    B = box.getBoundingClientRect();
+  if (!L.width || !L.height) return;
+  const m = 4,
+    gap = 6;
+  const clamp = (v: number, hi: number) => Math.max(m, Math.min(hi - m, v));
+  const x = clamp(P.left + P.width / 2 - L.left - B.width / 2, L.width - B.width);
+  let y = P.top - L.top - B.height - gap;
+  if (y < m) y = P.bottom - L.top + gap;
+  Object.assign(box.style, { left: `${x}px`, top: `${clamp(y, L.height - B.height)}px` });
 }
 
 /** The walker's height on the map (4.7.0, #422), in % of the map's height: about a pin's size. */
