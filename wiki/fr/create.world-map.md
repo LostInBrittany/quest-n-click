@@ -22,11 +22,12 @@ map: {
 |---|---|
 | `start` | La région montrée à l'ouverture de la carte. |
 | `regions.<id>` | `name`, `image` (l'image de la carte), `parent` (la région d'où elle s'ouvre : la France depuis le Monde), `frame: [x, y, w, h]` (sa zone sur l'image du parent, en % : tracée en contour une fois la région ouverte). |
-| `places.<id>` | `name`, `room` (la salle qu'il ouvre), `region`, `pos: [x, y]` (en % de l'image de la région), `portrait`, `vehicle`, `news`, `joins`. |
+| `places.<id>` | `name`, `room` (la salle qu'il ouvre), `region`, `pos: [x, y]` (en % de l'image de la région), `portrait`, `vehicle`, `news`, `newsAt`, `joins`. |
 | `music` | La musique de la carte. |
 | `vehicles` | `{ car, plane, pin, news, dot }` : des images qui remplacent, sur la carte, les icônes de l'habillage (`dot` : le jeton de `pins: 'dots'`). |
 | `pins` | `'faces'` (par défaut), `'hidden'` ou `'dots'` : comment les lieux sont marqués sur la carte ([plus bas](#bare-pins)). |
 | `joined` | `'row'` (par défaut) ou `'bubble'` : comment les lieux qui rejoignent une épingle sont montrés ([plus bas](#bubble)). |
+| `newsAt` | `[dx, dy]` : où se place le « ! » de chaque lieu, par rapport à sa `pos`, en % de la carte ; le `newsAt` d'un lieu l'emporte ([plus bas](#news-at)). |
 
 Le validateur veut que la région de départ, la salle et la région de chaque lieu, et le parent de chaque région
 existent.
@@ -162,6 +163,30 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'Le Léon', image: 
 ```
 
 Le validateur refuse toute autre valeur que `faces`, `hidden` et `dots`.
+
+<a name="news-at"></a>
+<!-- applies: next.. since next -->
+
+## Où se place le « ! »
+
+Par défaut, le marqueur de nouveauté a une place fixe sur son épingle : en haut à droite d'un visage, bien au-dessus
+d'un jeton. Sur une carte chargée, il peut flotter loin de son lieu, ou entre deux lieux proches. `newsAt: [dx, dy]` le
+place : son centre à la `pos` du lieu plus `dx` et `dy`, en % de la largeur et de la hauteur de la carte, les unités
+de `pos`. Le point de départ est la `pos` du lieu quel que soit le style d'épingle (la pointe de l'aiguille avec
+`faces`, le milieu du repère avec `dots` et `hidden`) : `[0, -4]` est à 4 % de la hauteur de la carte juste au-dessus
+du lieu, et `[0, 0]` est dessus. Le marqueur garde la taille qu'il a sur une épingle à un visage, passe au-dessus des
+épingles et laisse les taps les atteindre.
+
+On le règle sur la carte pour tous les lieux (`map.newsAt`), ou sur un lieu pour le sien (`places.<id>.newsAt`, qui
+l'emporte). Une épingle que plusieurs lieux rejoignent prend la valeur de son propre lieu, comme pour `pos`, y compris
+l'épingle groupée de `joined: 'bubble'`. Avec `pins: 'dots'`, le « ! » du lieu où se tient le héros va lui aussi à cet
+endroit, au lieu d'être à côté de sa tête. Les lignes de la bulle et la liste « Où aller ? » gardent leur propre « ! ».
+Quand rien n'est réglé, le marqueur reste là où il a toujours été. Le validateur veut deux nombres finis. Pure
+présentation : les règles, les sauvegardes et le solveur ne le voient pas.
+
+```ts
+map: { start: 'france', pins: 'dots', newsAt: [1.5, -2.5], places: { angers: { …, newsAt: [-1.5, 2] } }, … },
+```
 
 <a name="design"></a>
 

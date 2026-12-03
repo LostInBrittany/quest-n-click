@@ -1,7 +1,7 @@
 // The validator's checks of the travel map: its regions and their images, each place's room, region, faces (one
 // portrait or several, 4.4.0), news condition and the pin it joins (4.4.0: an existing place of the same region that
-// joins no other pin), the vehicles' images, the map's music, its `pins` (4.7.0, #428)
-// and its `joined` (next, #569).
+// joins no other pin), the vehicles' images, the map's music, its `pins` (4.7.0, #428),
+// its `joined` (next, #569) and the news marker's `newsAt`, on the map and on each place (next, #573).
 import type { Cond, GameDef } from '../../core/types';
 
 export function mapChecks(
@@ -17,6 +17,11 @@ export function mapChecks(
   const m = game.map;
   if (!m) return;
   const { err, img, cond, rooms, music } = o;
+  const offset = (v: unknown, w: string) => {
+    if (v === undefined) return;
+    if (!Array.isArray(v) || v.length !== 2 || !v.every((x) => typeof x === 'number' && Number.isFinite(x)))
+      err(w, 'newsAt must be two finite numbers [dx, dy], in % of the map');
+  };
   if (!m.regions[m.start]) err('map', `unknown start region: "${m.start}"`);
   for (const [rid, reg] of Object.entries(m.regions)) {
     img(reg.image, `map.${rid}`);
@@ -35,7 +40,9 @@ export function mapChecks(
       else if (host.region !== p.region) err(w, `joins "${p.joins}", in another region`);
     }
     cond(p.news, w);
+    offset(p.newsAt, w);
   }
+  offset(m.newsAt, 'map');
   if (m.pins !== undefined && !['faces', 'hidden', 'dots'].includes(m.pins))
     err('map', `unknown pins: "${String(m.pins)}" (faces, hidden or dots)`);
   if (m.joined !== undefined && !['row', 'bubble'].includes(m.joined))
