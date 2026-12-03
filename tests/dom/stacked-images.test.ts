@@ -93,6 +93,16 @@ describe('a stacked image in the player (#575)', () => {
     app.destroy();
   });
 
+  it('a flag change composes every stack at once, shown or not (a portrait next finds it ready)', async () => {
+    const { app, calls } = await start();
+    app.game.stacks!['hat/me'] = { layers: ['doodle/hat-{avatar_glasses}'] };
+    await app.engine.exec([{ set: ['avatar_glasses', '02'] }], { room: app.engine.room(), fast: false });
+    await flush();
+    expect(calls).toContainEqual(['doodle/hat-02']);
+    expect(app.bank.img('hat/me')).toBe('data:image/png;stack=doodle/hat-02');
+    app.destroy();
+  });
+
   it('a stack with no layer to draw is a transparent image', async () => {
     const { app } = await start({});
     expect(app.bank.img('avatar/me')).toBe('data:image/png;stack=doodle/frame');

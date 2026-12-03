@@ -384,8 +384,12 @@ export class App {
     // A flag can switch a character's variant (a costume, a prop): redraw at once, not after the conversation (#316).
     this.engine.journal.subscribe((e) => {
       if (e.kind === 'flagChanged' && this.view.room) this.view.redraw();
-      // A stacked icon (next, #575) can change with any flag.
-      if (e.kind === 'flagChanged' && this.game.stacks) this.renderInv();
+      // A stacked image (next, #575) can change with any flag: each is composed now (a portrait shown next finds it
+      // ready), and the bag redrawn.
+      if (e.kind === 'flagChanged' && this.game.stacks) {
+        for (const id of Object.keys(this.game.stacks)) this.stacks.url(id);
+        this.renderInv();
+      }
     });
     this.engine.digestOn = true;
     // The world's clock on the frames, loaded only by a game that has routes (4.6.0): the others' first visit stays as it was.
