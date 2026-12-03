@@ -129,7 +129,11 @@ export function puzzleGraph(
           Array.isArray(c.set) ? `= ${JSON.stringify(c.set[1])}` : undefined,
         );
       else if ('unset' in c) edge(action, node('flag', c.unset), 'consumes');
-      else if ('inc' in c) edge(action, node('flag', c.inc), 'produces', `${(c.by ?? 1) < 0 ? '' : '+'}${c.by ?? 1}`);
+      else if ('minigame' in c) {
+        // Next (#577): the minigame is given the flags it reads and writes, and may set the written ones.
+        for (const f of c.reads ?? []) edge(node('flag', f), action, 'reads', 'minigame');
+        for (const f of c.writes ?? []) edge(action, node('flag', f), 'produces', 'minigame');
+      } else if ('inc' in c) edge(action, node('flag', c.inc), 'produces', `${(c.by ?? 1) < 0 ? '' : '+'}${c.by ?? 1}`);
       else if ('prop' in c)
         edge(
           action,

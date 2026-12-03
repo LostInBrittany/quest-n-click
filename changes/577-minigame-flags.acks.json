@@ -1,0 +1,42 @@
+{
+  "format": "quest-n-click-docs-acks",
+  "version": 1,
+  "pairs": {
+    "create.custom-minigame#flags": {
+      "enHash": "4d518ffea1be1f0fad9e4e445628d6098fae4ef36e6c5dc9086d71723a7b8c16",
+      "frHash": "64d6c7b9eee35c23f6c60d89439a102dd88c2eb39f50337811a1c4fa6e7ea2de",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "create.dsl#commands": {
+      "enHash": "33ba5e1034949238ccc772aaf00a9f4404d90fce6e3f86812d113dba445acc10",
+      "frHash": "58eef6e03d55be6ed7bc1ea5cc83c4e1e772133c3c2b27db2a1a6b77905aedec",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "create.minigames#skip-and-failure": {
+      "enHash": "9f50ab2bc46ca4f4e678626599e78fdb431594f0861fffc7abf2389c73b43d4b",
+      "frHash": "9669f00a2f5f30eb2789a374265025048aa26c7b16f9c62723270cb105c16558",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "engine.api#content-reference": {
+      "enHash": "0269cffc2374a8912a5562b386641285f38c88b54e02b7f228149e6f8657abe2",
+      "frHash": "bf8fa788ac7018bf6ab5918a0c262b1b4a9316b5c386eceb81f296e0d059306e",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "engine.api#minigames-reference": {
+      "enHash": "3700f902c304ccdf44de7ca3ae4617466682afd911040df024009a42163cfdd5",
+      "frHash": "f1a36c786734e1a063493a48e4121dcaf47241e4718b321e3c982d83ec026e8b",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    }
+  },
+  "claims": {}
+}

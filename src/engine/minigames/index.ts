@@ -1,7 +1,7 @@
 import type { Minigame } from './types';
 import { MINIGAME_META } from './meta';
 
-export type { Minigame, MinigameCtx } from './types';
+export type { Minigame, MinigameCtx, MinigameEnd } from './types';
 export { MINIGAME_CSS } from './style';
 
 /** Each built-in minigame's code, loaded when it starts (3.9): a player who never meets a minigame never downloads it. */

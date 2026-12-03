@@ -145,7 +145,7 @@ Une commande est une clé de `CMD_KEYS` ; ses champs sont ceux du formulaire du 
 | `random` | `{ random: [[cmd, …], …], id?: id }` | Joue une de ses listes au hasard (enregistré pour les rejeux). |
 | `cutscene` | `{ cutscene: [cmd, …] }` | Joue une liste que le joueur peut passer. |
 | `choice` | `{ choice: [{ id?: id, text: text, img?: image, if?: cond, once?: true, do: [cmd, …] }, …], screen?: { decor: image, title?: text } }` | Propose des options au joueur, chacune avec ses commandes ; une option avec `img` s'affiche en carte (l'image, son texte dessous), les cartes d'abord. Avec `screen`, le choix occupe tout l'écran sur son propre décor, un titre en haut, les options avec `img` debout dessus. |
-| `minigame` | `{ minigame: minigame, params?: …, then?: [cmd, …] }` | Lance un mini-jeu, puis joue `then`. |
+| `minigame` | `{ minigame: minigame, params?: …, reads?: [flag, …], writes?: [flag, …], then?: [cmd, …] }` | Lance un mini-jeu, puis joue `then`. |
 | `phone` | `{ phone: char, do: [cmd, …] }` | Un appel entrant d'un ou plusieurs personnages. |
 | `guide` | `{ guide: { verb: verb, target: target, say: text }, id?: id }` | Une étape du tutoriel : attend ce verbe sur cette cible. |
 | `talk` | `{ talk: char }` | Ouvre une conversation avec un personnage. |

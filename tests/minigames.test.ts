@@ -107,7 +107,7 @@ function fakeCtx(params: Record<string, unknown>, u = 1): { ctx: MinigameCtx; ro
   };
   return { ctx, root, said };
 }
-const settled = (pr: Promise<void>) => {
+const settled = (pr: Promise<unknown>) => {
   let done = false;
   void pr.then(() => {
     done = true;

@@ -170,6 +170,39 @@ On your machine, in the created project's folder (`npx quest-n-click …`) or in
 > player and may be absent under another host. Use it rather than `Math.random` when a layout or a timing should
 > replay the same.
 
+<a name="flags"></a>
+<!-- applies: next.. since next -->
+
+## Flags in and out: a minigame that reads and writes the story
+
+A minigame can start from the story's state and leave choices in it: an avatar builder that starts from the face
+already chosen and stores the new one, a deck that shows only the cards the player earned. The command names the
+flags, in two lists:
+
+```ts
+{ minigame: 'avatar',
+  reads: ['heros'],
+  writes: ['avatar_face', 'avatar_hair', 'avatar_glasses'],
+  then: ['There. That is me.'] }
+```
+
+- **In.** `ctx.flags` holds the current values of the flags of `reads` and of `writes` (a copy: changing it changes
+  nothing). An unset flag is absent from it, so give a default in the minigame (`ctx.flags?.avatar_face ?? '01'`).
+- **Out.** `run(ctx)` resolves with `{ flags: { avatar_face: '03', avatar_glasses: 'none' } }`, after a win or after a
+  skip: the minigame decides what a skip leaves (the values shown, the ones it started from, or nothing). The engine
+  sets only the flags listed in `writes`, each a string, a finite number or a boolean; anything else (an object, `NaN`,
+  a flag not listed, `minigame.<id>`) is left out. Then its result goes to `minigame.<id>` and `then` runs.
+- **Recorded.** The values set are recorded in the session next to the result and fed back on a replay, which never
+  plays the minigame again (and keeps them to `writes` the same way).
+- **Checked.** `validate` refuses a list that is not flag ids, a flag named twice in one list, and `writes` naming the
+  minigame's own `minigame.<id>`. A flag of `writes` counts as set (no "read but never set" for the rule that reads
+  it), a flag of either list as read; the puzzle graph shows the minigame producing its written flags.
+
+> [!LIMIT id=custom-minigame-flags-headless]
+> The solver, `npx quest-n-click solve` and a headless run do not play the minigame, so its written flags keep the
+> values they had. Give every written flag its default before the command (`start.flags`, or a `set` before it) so
+> the story the solver explores is one a player who skipped could get.
+
 <a name="expected-result"></a>
 
 ## Expected result, and how to check it

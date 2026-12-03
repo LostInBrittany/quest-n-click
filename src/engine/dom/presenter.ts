@@ -15,6 +15,7 @@ import type {
   MinigameTranscript,
   Point,
   RoomDef,
+  Value,
   VerbId,
 } from '../core/types';
 import { FONT_PIXEL, FONT_UI } from './fonts';
@@ -240,7 +241,11 @@ export class DomPresenter implements Presenter {
 
   // ---------------------------------------------------------------- minigames and the ending
 
-  async minigame(id: Id, params: Record<string, unknown>): Promise<MinigameResult | MinigameOutcome | undefined> {
+  async minigame(
+    id: Id,
+    params: Record<string, unknown>,
+    io?: { flags: Record<Id, Value> },
+  ): Promise<MinigameResult | MinigameOutcome | undefined> {
     const app = this.app;
     const game = app.mg[id];
     // The validator refuses a minigame the game does not register; a run that gets here is a bug, said as one.
@@ -271,8 +276,10 @@ export class DomPresenter implements Presenter {
         transcript = d.transcript && typeof d.transcript === 'object' ? d.transcript : undefined;
       }
     });
+    // Next (#577): the values it ends with for the flags its command writes (the engine keeps the declared ones).
+    let ended: unknown;
     try {
-      await game.run({
+      ended = await game.run({
         root: host,
         u: app.u,
         img: (i) => app.bank.img(i),
@@ -288,6 +295,7 @@ export class DomPresenter implements Presenter {
           frame.innerHTML = `<span class="who">${esc((voice?.name ?? '').toUpperCase())}</span>${esc(text)}`;
         },
         params,
+        ...(io ? { flags: { ...io.flags } } : {}),
         // The run's `minigame:<id>` stream (4.1.15): the same layout for the same seed and the same play-through.
         random: (() => {
           const rng = derive(`${app.engine.sessions.seed ?? 'unseeded'}|${app.minigameLog.length}`, `minigame:${id}`);
@@ -312,8 +320,15 @@ export class DomPresenter implements Presenter {
       back?.focus?.({ preventScroll: true });
     }
     // Every minigame ends somehow: what it said (with its transcript), else skipped or finished (won).
-    if (result && transcript) return { result, transcript };
-    return result ?? (entry.skipped ? 'skipped' : 'won');
+    const out = result ?? (entry.skipped ? 'skipped' : 'won');
+    const flags = io && ended && typeof ended === 'object' ? (ended as { flags?: unknown }).flags : undefined;
+    if ((result && transcript) || flags !== undefined)
+      return {
+        result: out,
+        ...(result && transcript ? { transcript } : {}),
+        ...(flags && typeof flags === 'object' ? { flags: flags as Record<Id, Value> } : {}),
+      };
+    return out;
   }
   async ending(phase: 'open' | 'card') {
     if (phase === 'open') return this.app.sealed.open();

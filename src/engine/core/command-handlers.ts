@@ -2,6 +2,7 @@
 // 4.1.0 walked a 450-line chain of `if ('x' in c)`. The order of effects of each handler is the one it had in that
 // chain; a key that shares its handler with another (`show`/`hide`, the four motions, `nth`/`cycle`,
 // `ending`/`reveal`) says so by naming the same function. The catalogue (`cmds.ts`) is checked against this table.
+import { minigameInputs } from './minigame-io';
 import { motionEnd, type MotionSpec } from './motion';
 import { CMD_KEYS, type CmdKey } from './cmds';
 import { must } from './must';
@@ -431,7 +432,17 @@ const minigame: Handler<'minigame'> = async (eng, c, ctx) => {
   eng.ran(`minigame:${c.minigame}`);
   // 4.1.16: a minigame that says how it ended writes it in the reserved flag `minigame.<id>` (the story reads it with
   // `{ flag, eq }`, the journal says `flagChanged`); its result is recorded in the session and fed back on a replay.
-  const result = await eng.sessions.minigame(c.minigame, c.params ?? {});
+  // Next (#577): a command that names flags gives the minigame their values and sets the written ones it ends with.
+  const io =
+    c.reads || c.writes
+      ? { flags: minigameInputs(eng.state.flags, c.reads, c.writes), writes: c.writes ?? [] }
+      : undefined;
+  for (const f of [...(c.reads ?? []), ...(c.writes ?? [])]) eng.reads?.add(`flag:${f}`);
+  const { result, flags } = await eng.sessions.minigame(c.minigame, c.params ?? {}, io);
+  for (const [f, v] of Object.entries(flags ?? {})) {
+    await set(eng, { set: [f, v] }, ctx);
+    eng.writes?.add(`flag:${f}`);
+  }
   if (result !== undefined) await set(eng, { set: [`minigame.${c.minigame}`, result] }, ctx);
   return eng.exec(c.then, ctx);
 };

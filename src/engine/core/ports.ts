@@ -1,5 +1,15 @@
 import type { MotionSpec } from './motion';
-import type { ChoiceScreen, GameState, Id, MinigameOutcome, MinigameResult, Point, RoomDef, VerbId } from './types';
+import type {
+  ChoiceScreen,
+  GameState,
+  Id,
+  MinigameOutcome,
+  MinigameResult,
+  Point,
+  RoomDef,
+  Value,
+  VerbId,
+} from './types';
 
 /**
  * What the core asks the display for. The DOM renderer implements it for the browser,
@@ -39,9 +49,14 @@ export interface Presenter {
   openMap(state: GameState): Promise<Id | null>;
   /**
    * Plays a minigame; resolves with its result when it says one (4.1.16: the code wheel), else nothing; with its
-   * transcript too when it can prove it (4.1.17: `{ result, transcript }`).
+   * transcript too when it can prove it (4.1.17: `{ result, transcript }`), and the flags it ends with (next, #577:
+   * `flags`). `io.flags`: the values of the flags its command reads and writes, when it names some.
    */
-  minigame(id: Id, params: Record<string, unknown>): Promise<void | MinigameResult | MinigameOutcome>;
+  minigame(
+    id: Id,
+    params: Record<string, unknown>,
+    io?: { flags: Record<Id, Value> },
+  ): Promise<void | MinigameResult | MinigameOutcome>;
   /**
    * Choice of responses (dialogue tree or topic menu). Returns the chosen index. `img`: the option shows as a card.
    * `screen` (4.6.0): the choice full screen over its backdrop, its title already filled (ChoiceScreen).
@@ -190,7 +205,11 @@ export class FakePresenter implements Presenter {
   async openMap() {
     return this.mapPicks.length ? this.mapPicks.shift()! : null;
   }
-  async minigame(id: Id): Promise<void | MinigameResult | MinigameOutcome> {
+  async minigame(
+    id: Id,
+    _params?: Record<string, unknown>,
+    _io?: { flags: Record<Id, Value> },
+  ): Promise<void | MinigameResult | MinigameOutcome> {
     this.log.push(`minigame ${id}`);
   }
   /** Every choice asked so far: how many options, and whether it was a topic list (the solver enumerates the others). */
