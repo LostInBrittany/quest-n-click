@@ -163,6 +163,9 @@ body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .mapview .standing img { display: block; height: 100%; width: auto; position: relative; }
 .mapview .standing .news { position: absolute; left: 80%; top: -12%; height: 42%; width: auto; animation: bob 1s ease-in-out infinite; }
 .mapview .standing .shadow { position: absolute; left: 50%; bottom: 0; width: 85%; height: 14%; transform: translate(-50%, 50%); border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0, 0, 0, .65) 0 35%, rgba(0, 0, 0, 0) 72%); }
+/* The "!" placed by `newsAt` (next, #573): centred on its spot, above the pins and the standing hero, letting taps through. */
+.mapview .newsat { position: absolute; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; }
+.mapview .newsat .news { display: block; width: 100%; animation: bob 1s ease-in-out infinite; }
 .mapview .pin .news { position: absolute; right: -35%; top: -30%; width: 60%; animation: bob 1s ease-in-out infinite; }
 .credits { position: absolute; inset: 0; background: #0a0612; z-index: 1200; overflow: hidden; display: flex; justify-content: center; }
 .credits > div { z-index: 1; position: absolute; top: 100%; text-align: center; color: #efe7d6; line-height: 2; animation: roll 22s linear forwards; }
@@ -182,7 +185,7 @@ body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .choicescreen .lines .choice { font-family: var(--font-pixel); background: rgba(20, 12, 30, .85); border: 2px solid #6a5a8a; padding: .4em .8em; }
 .choicescreen.still .choice.hero, .choicescreen.still .choice.hero img { animation: none; transition: none; }
 @keyframes rise { 0% { transform: translateY(12%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .speech.shout, .spark, .tapnext, .verb.blink, .slot.blink, .scene.shake, .hintbadge, .rotate .ph, .mapview .pin .news, .mapview .standing .news, .credits > div, .choice.hero { animation: none; } .mapview .pin .dot { transition: none; transform: none !important; } .choice.hero img { transition: none; } .credits > div { top: auto; bottom: 10%; } }
+@media (prefers-reduced-motion: reduce) { .speech.shout, .spark, .tapnext, .verb.blink, .slot.blink, .scene.shake, .hintbadge, .rotate .ph, .mapview .pin .news, .mapview .newsat .news, .mapview .standing .news, .credits > div, .choice.hero { animation: none; } .mapview .pin .dot { transition: none; transform: none !important; } .choice.hero img { transition: none; } .credits > div { top: auto; bottom: 10%; } }
 
 /* ---------- Desktop layout (mouse, large screen): classic SCUMM ---------- */
 .game.desk { flex-direction: column; }

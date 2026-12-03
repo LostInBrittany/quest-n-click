@@ -21,11 +21,12 @@ map: {
 |---|---|
 | `start` | The region shown when the map opens. |
 | `regions.<id>` | `name`, `image` (the map picture), `parent` (the region it opens from: France from World), `frame: [x, y, w, h]` (its area on the parent's image, in %: drawn as an outline once the region is open). |
-| `places.<id>` | `name`, `room` (the room it opens), `region`, `pos: [x, y]` (in % of the region's image), `portrait`, `vehicle`, `news`, `joins`. |
+| `places.<id>` | `name`, `room` (the room it opens), `region`, `pos: [x, y]` (in % of the region's image), `portrait`, `vehicle`, `news`, `newsAt`, `joins`. |
 | `music` | The map's music. |
 | `vehicles` | `{ car, plane, pin, news, dot }`: images that replace the skin's icons on the map (`dot`: the token of `pins: 'dots'`). |
 | `pins` | `'faces'` (the default), `'hidden'` or `'dots'`: how the places are marked on the map ([below](#bare-pins)). |
 | `joined` | `'row'` (the default) or `'bubble'`: how the places that join one pin are shown ([below](#bubble)). |
+| `newsAt` | `[dx, dy]`: where every place's "!" sits, relative to its `pos`, in % of the map; a place's own `newsAt` overrides it ([below](#news-at)). |
 
 The validator wants the start region, each place's room and region, and each region's parent to exist.
 
@@ -152,6 +153,28 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'The Léon', image:
 ```
 
 The validator refuses another value than `faces`, `hidden` and `dots`.
+
+<a name="news-at"></a>
+<!-- applies: next.. since next -->
+
+## Where the "!" sits
+
+By default the news marker sits at a fixed place on its pin: above and to the right of a face, high above a dot. On a
+crowded map it can float far from its place, or between two close places. `newsAt: [dx, dy]` places it: its centre at
+the place's `pos` plus `dx` and `dy`, in % of the map's width and height, the units of `pos`. The anchor is the place's
+`pos` whatever the pin style (the needle's tip on `faces`, the middle of the spot on `dots` and `hidden`), so `[0, -4]`
+is 4% of the map's height straight above the place and `[0, 0]` is on it. The marker keeps the size it has on a
+one-face pin, sits above the pins and lets taps through to them.
+
+Set it on the map for every place (`map.newsAt`), or on a place for its own (`places.<id>.newsAt`, which wins). A pin
+that several places join uses its own place's value, as for `pos`, the grouped pin of `joined: 'bubble'` included.
+With `pins: 'dots'`, the "!" of the place where the hero stands goes to that spot too, instead of beside their head.
+The bubble's rows and the "Where to?" list keep their own "!". When neither is set, the marker stays where it always
+was. The validator wants two finite numbers. Presentation only: rules, saves and the solver do not see it.
+
+```ts
+map: { start: 'france', pins: 'dots', newsAt: [1.5, -2.5], places: { angers: { …, newsAt: [-1.5, 2] } }, … },
+```
 
 <a name="design"></a>
 

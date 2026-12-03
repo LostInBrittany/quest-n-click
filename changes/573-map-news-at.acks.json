@@ -1,0 +1,28 @@
+{
+  "format": "quest-n-click-docs-acks",
+  "version": 1,
+  "pairs": {
+    "create.world-map#map": {
+      "enHash": "e28b054575d84f380659ab40a220532e4fdc43ca5dc3c38134599568cd1feec9",
+      "frHash": "734887dd06d834b6727b0de8fd1f5e4b35e5bab25764f1a55df0a97da0a17fc0",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "create.world-map#news-at": {
+      "enHash": "58bb0435e0125df68e8b4ac19c236e6df9d4e267934e351eda7abc4028c9a7fc",
+      "frHash": "85aa80bc549c3d159ad7e00cea0ce008f9158f6d999ae3a36ff352828608d37f",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "engine.api#content-reference": {
+      "enHash": "408559679e6d24c41cc1f6a624b140cdfcf620f6fb330f2780d7ab45ba22564e",
+      "frHash": "23fa13fd3c951a8cccfd6e143ec83962557ebf16fdcca730749f45e2bed9df73",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    }
+  },
+  "claims": {}
+}

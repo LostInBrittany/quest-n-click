@@ -131,9 +131,9 @@ export function presentationOf(game: CompiledGame | GameDef, manifest: unknown =
       })),
       map: g.map
         ? {
-            ...pick(g.map, ['music', 'vehicles', 'pins', 'joined']),
+            ...pick(g.map, ['music', 'vehicles', 'pins', 'joined', 'newsAt']),
             regions: each(g.map.regions, (x) => pick(x, ['image', 'frame'])),
-            places: each(g.map.places, (x) => pick(x, ['pos', 'portrait', 'vehicle'])),
+            places: each(g.map.places, (x) => pick(x, ['pos', 'portrait', 'vehicle', 'newsAt'])),
           }
         : undefined,
       // Only when a choice has a card image: a game without one keeps the hash it had.

@@ -276,11 +276,23 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
           b.insertAdjacentHTML('beforeend', needle);
         }
         Object.assign(b.style, { left: `${at[0]}%`, top: `${at[1]}%`, width: `${width}%` });
-        // Where the hero stands (`dots`), the spot's "!" goes beside their head.
-        if (dots && isHere) stand(at, false, news);
-        if (news && newsImg && !(dots && isHere && idle))
-          b.insertAdjacentHTML('beforeend', `<img class="news" src="${app.bank.img(newsImg)}" alt="">`);
+        // Where the "!" sits (next, #573): with a `newsAt` (the pin's own place's, else the map's), its centre at the
+        // pin's `pos` plus that offset, in % of the map, on top of the pin (and of the hero standing there), the size it
+        // has on a one-face pin. Unset, in the pin's box as before, or beside the standing hero's head (`dots`).
+        const newsAt = (map.places[host] ?? members[0]![1]).newsAt ?? map.newsAt;
+        if (dots && isHere) stand(at, false, news && !newsAt);
         layer.append(b);
+        if (news && newsImg && newsAt) {
+          const mark = el('span', 'newsat');
+          Object.assign(mark.style, {
+            left: `${at[0] + newsAt[0]}%`,
+            top: `${at[1] + newsAt[1]}%`,
+            width: `${size * 1.1 * (bare ? 0.5 : 0.6)}%`,
+          });
+          mark.innerHTML = `<img class="news" src="${app.bank.img(newsImg)}" alt="">`;
+          layer.append(mark);
+        } else if (news && newsImg && !(dots && isHere && idle))
+          b.insertAdjacentHTML('beforeend', `<img class="news" src="${app.bank.img(newsImg)}" alt="">`);
       }
       for (const [id, p] of places()) {
         const news = p.news ? check(p.news, state) : false;

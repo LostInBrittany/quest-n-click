@@ -114,6 +114,11 @@ export interface PlaceDef {
   vehicle?: 'car' | 'plane' | 'walk';
   /** "!" shown while this condition is true. */
   news?: Cond;
+  /**
+   * Where this place's "!" sits (next, #573), overriding the map's `newsAt`: its centre at `pos` plus `[dx, dy]`, in %
+   * of the region's image like `pos`. A place that `joins` another's pin uses that place's instead (as for `pos`).
+   */
+  newsAt?: [number, number];
 }
 
 /** The travel map: its regions, its places and the region shown first. @public */
@@ -143,6 +148,13 @@ export interface MapDef {
    * badge; with `pins: 'hidden'` one transparent spot, no badge. A pin with one open place is an ordinary pin.
    */
   joined?: 'row' | 'bubble';
+  /**
+   * Where every place's "!" sits (next, #573), unless the place has its own `newsAt`: its centre at the place's `pos`
+   * (the pin's anchor: the needle's tip on `faces`, the spot's middle on `dots` and `hidden`) plus `[dx, dy]`, in % of
+   * the region's image like `pos`; `[0, 0]` puts it on the place. Unset, the "!" keeps its place in the pin's box
+   * (beside the standing hero's head on `dots`). The bubble's rows and the "Where to?" list do not use it.
+   */
+  newsAt?: [number, number];
 }
 
 // ---------------------------------------------------------------------------
