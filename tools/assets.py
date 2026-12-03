@@ -119,8 +119,26 @@ def image_source(rid):
         cands = [p['path'].format(id=rid) for p in patterns(SOURCES['images'])]
     return next((c for c in cands if os.path.exists(c)), None), {}
 
+def layer_files(layer):
+    """The image ids of the source files a stacked image's layer matches (next, #575): `{flag}` stands for one name."""
+    ph = re.compile(r'\{[^{}\s/]+\}')
+    rx = re.compile('^' + ph.sub('([A-Za-z0-9_-]+)', layer.replace('.', '\\.')) + '$')
+    out = set()
+    for p in patterns(SOURCES['images']):
+        path = p['path']
+        if path.count('{id}') != 1: continue
+        pre, post = path.split('{id}')
+        for src in glob.glob(path.replace('{id}', ph.sub('*', layer))):
+            rid = src[len(pre):len(src) - len(post)] if post else src[len(pre):]
+            if rx.match(rid): out.add(rid)
+    return out
+
+# The layers of the stacked images keep their full canvas (no trim), so layers drawn on one canvas stay aligned.
+LAYERS = set()
+for layer in refs.get('layers', []): LAYERS |= layer_files(layer)
+
 images, missing, done = {}, [], 0
-for rid in refs['images']:
+for rid in list(refs['images']) + sorted(LAYERS - set(refs['images'])):
     dst = f'{OUT_IMG}/{rid}.webp'
     src, opt = image_source(rid)
     if not src:
@@ -159,7 +177,7 @@ for rid in refs['images']:
     else:
         im = im.convert('RGBA')
         box = im.getbbox()
-        if box: im = im.crop(box)
+        if box and rid not in LAYERS: im = im.crop(box)
         k = min(1.0, 420 / max(im.width, im.height))
         if k < 1: im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), SMOOTH)
         webp(im, dst, 88)

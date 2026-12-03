@@ -36,6 +36,8 @@ const game: Classes<GameDef> = {
   verbs: 'both',
   characters: 'both',
   items: 'both',
+  // Images stacked from flags' values (next, #575): what an image looks like, read by core/fingerprint.ts.
+  stacks: 'presentation',
   rooms: 'both',
   // Places (room, region, news) are logic; region images and the vehicles' sprites are presentation.
   map: 'both',

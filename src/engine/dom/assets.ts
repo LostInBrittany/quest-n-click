@@ -34,8 +34,11 @@ export class AssetBank {
    * `img` and `size` follow them, `file` does not.
    */
   swap: Readonly<Record<string, string>> = {};
-  /** The URL an image is drawn from: its variant in the language being played, else its own file. */
+  /** The stacked images (`GameDef.stacks`, next, #575): composed from the state, answered in place of a file. */
+  stacks?: { has(id: string): boolean; url(id: string): string; size(id: string): [number, number] };
+  /** The URL an image is drawn from: a stack's composed image, its variant in the language being played, else its own file. */
   img(id: string): string {
+    if (this.stacks?.has(id)) return this.stacks.url(id);
     return this.file(this.swap[id] ?? id);
   }
   /** The URL of an image's own file, whatever the language (the offline warm-up caches every variant by it). */
@@ -43,6 +46,7 @@ export class AssetBank {
     return this.v(`${this.base}/img/${id}.webp`);
   }
   size(id: string): [number, number] {
+    if (this.stacks?.has(id)) return this.stacks.size(id);
     return this.manifest.images[this.swap[id] ?? id] ?? this.manifest.images[id] ?? [100, 100];
   }
   /** Width for a given height, based on the image's proportions. */

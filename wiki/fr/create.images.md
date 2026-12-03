@@ -289,6 +289,51 @@ sur le téléphone.
 
 `npm run weight` les vérifie, et une release les exige : voir [Build et release](create.build-release.md).
 
+<a name="stacks"></a>
+<!-- applies: next.. since next -->
+
+## Images empilées : une image faite des choix du joueur
+
+Une image peut être faite de calques dont les noms viennent de drapeaux : un avatar que le joueur compose, un costume
+qu’il a choisi. Déclarez-la une fois dans `game.ts`, sous un id qui se lit comme celui d’une image, et utilisez cet id
+partout où va un id d’image : l’`icon` d’un objet, le `portrait` d’un personnage, l’`img` ou un état d’un accessoire,
+l’`img` d’une carte de choix, l’image d’un mini-jeu.
+
+```ts
+stacks: {
+  'avatar/me': { layers: [
+    'doodle/face-{avatar_face}',
+    'doodle/tshirt-{avatar_tshirt}',
+    'doodle/hair-{avatar_hair}-{avatar_colour}',
+    'doodle/glasses-{avatar_glasses}',
+  ] },
+},
+items: { avatar: { name: 'Avatar', icon: 'avatar/me', look: [ … ] } },
+```
+
+- **Calques** : chacun est un id d’image où `{drapeau}` tient la place de la valeur du drapeau ;
+  `{ set: ['avatar_hair', '05'] }` donne `doodle/hair-05-…`. Un nombre ou `true` s’écrit tel quel. Un calque est
+  laissé de côté tant qu’un de ses drapeaux est absent, `false`, vide ou `'none'` (`avatar_glasses: 'none'` : pas de
+  lunettes), ou contient autre chose que des lettres, des chiffres, `_` et `-`. Les calques se dessinent du bas vers le
+  haut, dans l’ordre écrit.
+- **Une seule toile** : dessinez tous les calques sur la même toile, déjà alignés (même taille, transparents autour).
+  Chaque calque est dessiné sur toute l’image, qui prend la taille du premier calque dessiné. `npm run assets` prépare
+  chaque fichier de `art/` qu’un calque désigne (`doodle/face-{avatar_face}` prend `doodle/face-00`, `doodle/face-03`…)
+  et garde sa toile entière : contrairement à un sprite, un calque n’est pas rogné à ses pixels, et les calques restent
+  alignés. Un calque préparé avant de faire partie d’une pile a été rogné : supprimez son fichier sous
+  `public/assets/img/` et relancez `npm run assets`.
+- **Dans le jeu** : le lecteur compose l’image à partir des calques que les drapeaux désignent à ce moment, garde les
+  24 dernières combinaisons, et redessine le sac, le lieu et la bulle de dialogue quand un drapeau la change ; tant que
+  la nouvelle n’est pas prête, la précédente reste. Les calques sont mis en cache pour le jeu hors ligne partout où la
+  pile s’affiche.
+- **Vérifications** : `npm run validate` accepte l’id de la pile là où une image est attendue, et veut que chaque pile
+  ait des calques, que chaque calque soit un id d’image avec des marqueurs `{drapeau}` qui désigne au moins une image
+  préparée, et que l’id de la pile ne soit pas aussi un fichier. Un drapeau qu’un calque nomme compte comme lu (pas de
+  « posé mais jamais lu »).
+
+Pure présentation : les règles, les sauvegardes et le solveur ne voient pas une pile ; l’empreinte de présentation
+prend `stacks` quand il y en a, et un jeu qui n’en a pas garde son empreinte.
+
 <a name="scale"></a>
 
 ### Échelle et transparence
