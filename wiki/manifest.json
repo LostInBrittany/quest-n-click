@@ -1162,6 +1162,26 @@
       "owner": "@wanoo"
     },
     {
+      "id": "install.upgrade-notes-4-8",
+      "domain": "install",
+      "type": "reference",
+      "audience": ["author"],
+      "context": ["created-project"],
+      "title": { "en": "Upgrade notes: 4.8", "fr": "Notes de mise à jour : 4.8" },
+      "url": { "en": "EN-Install-Upgrade-Notes-4-8", "fr": "FR-Installer-Notes-Mise-A-Jour-4-8" },
+      "state": "ready",
+      "versions": { "appliesFrom": "4.8.0" },
+      "sources": ["CHANGELOG.md"],
+      "replaces": [],
+      "questions": { "en": [], "fr": [] },
+      "aliases": { "en": [], "fr": [] },
+      "keywords": { "en": ["4.8.0"], "fr": ["4.8.0"] },
+      "identifiers": [],
+      "related": ["install.upgrade", "install.upgrade-notes-4-7", "start.stability"],
+      "prerequisites": [],
+      "owner": "@wanoo"
+    },
+    {
       "id": "install.upgrade-notes-4-7",
       "domain": "install",
       "type": "reference",
