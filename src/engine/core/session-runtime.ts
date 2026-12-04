@@ -193,7 +193,7 @@ export class SessionLog {
 
   /**
    * A minigame's result, recorded when it says one (4.1.16) and fed back when replaying: a replay never plays it again.
-   * A minigame that says nothing records nothing (the sessions of 4.1.15 replay as they were). With `io` (next, #577:
+   * A minigame that says nothing records nothing (the sessions of 4.1.15 replay as they were). With `io` (4.8.0, #577:
    * its command reads or writes flags), it is given their values and the flags of `writes` it ends with are kept,
    * recorded beside its result and fed back on a replay, kept to `writes` the same way.
    */

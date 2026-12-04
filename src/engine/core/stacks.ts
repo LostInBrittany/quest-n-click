@@ -1,4 +1,4 @@
-// Images stacked from layers whose names come from flags (next, #575): `GameDef.stacks`. Pure: which image ids a stack
+// Images stacked from layers whose names come from flags (4.8.0, #575): `GameDef.stacks`. Pure: which image ids a stack
 // draws in a state (the player composes them, dom/stacks.ts), and which files of the manifest a stack can use (the
 // asset graph caches them, the validator wants each layer to match one, the asset step prepares them untrimmed).
 import type { Id, StackDef, Value } from './types';

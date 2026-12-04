@@ -81,7 +81,7 @@ Le validateur veut que le lieu de l'épingle existe, dans la même région, et q
 (et refuse un lieu qui se rejoint lui-même). Une épingle qui n'a qu'un lieu s'affiche comme avant.
 
 <a name="bubble"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Une bulle de choix pour une épingle chargée
 
@@ -165,7 +165,7 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'Le Léon', image: 
 Le validateur refuse toute autre valeur que `faces`, `hidden` et `dots`.
 
 <a name="news-at"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Où se place le « ! »
 

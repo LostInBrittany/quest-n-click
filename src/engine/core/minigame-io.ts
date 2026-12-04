@@ -1,4 +1,4 @@
-// The flags a minigame reads and writes (next, #577): `{ minigame, reads, writes }`. Pure: the values a minigame is
+// The flags a minigame reads and writes (4.8.0, #577): `{ minigame, reads, writes }`. Pure: the values a minigame is
 // given, and the values of the ones it ends with that the engine keeps (declared in `writes`, never its own result
 // flag `minigame.<id>`, each a string, a finite number or a boolean). A replay keeps recorded values the same way.
 import type { Id, Value } from './types';

@@ -77,7 +77,7 @@ Example:
   reports it as `flagChanged`, and a session records it so a replay plays it back. A command can never set a
   `minigame.*` flag (the validator refuses it). The solver records none: it does not explore branches hung on that
   flag.
-- **Flags in and out** (next, #577). A command's `reads` and `writes` give a minigame the values of story flags and let it
+- **Flags in and out** (4.8.0, #577). A command's `reads` and `writes` give a minigame the values of story flags and let it
   set the written ones when it ends: see [A custom minigame](create.custom-minigame.md#flags). The built-in minigames
   take none.
 

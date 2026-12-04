@@ -75,7 +75,7 @@ The validator wants the pin's place to exist, in the same region, and not to joi
 that joins itself). A pin with one place renders as before.
 
 <a name="bubble"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## A choice bubble for a crowded pin
 
@@ -155,7 +155,7 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'The Léon', image:
 The validator refuses another value than `faces`, `hidden` and `dots`.
 
 <a name="news-at"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Where the "!" sits
 

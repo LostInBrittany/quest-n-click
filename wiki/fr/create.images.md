@@ -290,7 +290,7 @@ sur le téléphone.
 `npm run weight` les vérifie, et une release les exige : voir [Build et release](create.build-release.md).
 
 <a name="stacks"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Images empilées : une image faite des choix du joueur
 

@@ -49,7 +49,7 @@ export interface Presenter {
   openMap(state: GameState): Promise<Id | null>;
   /**
    * Plays a minigame; resolves with its result when it says one (4.1.16: the code wheel), else nothing; with its
-   * transcript too when it can prove it (4.1.17: `{ result, transcript }`), and the flags it ends with (next, #577:
+   * transcript too when it can prove it (4.1.17: `{ result, transcript }`), and the flags it ends with (4.8.0, #577:
    * `flags`). `io.flags`: the values of the flags its command reads and writes, when it names some.
    */
   minigame(

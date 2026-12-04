@@ -172,7 +172,7 @@ dans le dépôt du moteur.
 > rythme doivent se rejouer à l’identique.
 
 <a name="flags"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Drapeaux en entrée et en sortie : un mini-jeu qui lit et écrit l’histoire
 

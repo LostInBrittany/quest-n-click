@@ -171,7 +171,7 @@ On your machine, in the created project's folder (`npx quest-n-click …`) or in
 > replay the same.
 
 <a name="flags"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Flags in and out: a minigame that reads and writes the story
 

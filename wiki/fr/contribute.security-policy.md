@@ -29,12 +29,12 @@ N'y mettez ni clés de fournisseur ni assets de jeu privés.
 Seule la dernière mineure est suivie : elle reçoit tous les correctifs, ceux de sécurité compris. Une mineure plus
 ancienne n'en reçoit aucun : passez à la dernière ([Mettre à jour](install.upgrade.md)) ; une mineure ne fait
 qu'ajouter. C'est vrai à partir de la 4.7.0 (D59) ; les lignes à qui des correctifs de sécurité ont été promis avant
-elle gardent leurs dates. À la 4.7.0, le même tableau que [Stabilité et support](start.stability.md#versions) :
+elle gardent leurs dates. À la 4.8.0, le même tableau que [Stabilité et support](start.stability.md#versions) :
 
 | Ligne | Correctifs de sécurité jusqu'au |
 | --- | --- |
-| 4.7 | la mineure suivante |
-| 4.6 | 4.7.0 : passer à la 4.7 |
+| 4.8 | la mineure suivante |
+| 4.7 | 4.8.0 : passer à la 4.8 |
 | 4.5 | 4 février 2027 (promis à la 4.6.0) |
 | 4.4 | 23 janvier 2027 |
 | 4.3 | 22 janvier 2027 |

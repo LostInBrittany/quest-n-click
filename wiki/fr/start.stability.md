@@ -90,13 +90,13 @@ Versionnage sémantique sur l’API publique :
 **Durée de suivi.** Seule la dernière mineure est suivie : elle reçoit tous les correctifs, ceux de sécurité compris,
 et une mineure plus ancienne n’en reçoit aucun. Une mineure ne fait qu’ajouter : pour avoir un correctif, on passe à la
 dernière ([Mettre à jour](install.upgrade.md)). C’est vrai à partir de la 4.7.0 (D59) ; les lignes à qui des
-correctifs de sécurité ont été promis avant elle gardent leurs dates, et aucune ligne ne s’y ajoute. À la 4.7.0, le
+correctifs de sécurité ont été promis avant elle gardent leurs dates, et aucune ligne ne s’y ajoute. À la 4.8.0, le
 même tableau que la [politique de sécurité](contribute.security-policy.md#supported-versions) :
 
 | Ligne | Correctifs | Jusqu’au |
 | --- | --- | --- |
-| 4.7 | tous les correctifs | la mineure suivante |
-| 4.6 | aucun : passer à la 4.7 | 4.7.0 |
+| 4.8 | tous les correctifs | la mineure suivante |
+| 4.7 | aucun : passer à la 4.8 | 4.8.0 |
 | 4.5 | correctifs de sécurité (promis à la 4.6.0) | 4 février 2027 |
 | 4.4 | correctifs de sécurité | 23 janvier 2027 |
 | 4.3 | correctifs de sécurité | 22 janvier 2027 |
