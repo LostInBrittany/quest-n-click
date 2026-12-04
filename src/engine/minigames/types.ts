@@ -29,7 +29,7 @@ export interface MinigameCtx {
   /** UI CSS font families (skin.fonts), for what doesn't go through CSS variables (canvas). */
   fonts?: { ui: string; pixel: string };
   /**
-   * The current values of the flags its command `reads` and `writes` (next, #577), an unset one absent; a snapshot,
+   * The current values of the flags its command `reads` and `writes` (4.8.0, #577), an unset one absent; a snapshot,
    * never the state. Absent when the command names none.
    */
   flags?: Readonly<Record<string, string | number | boolean>>;
@@ -37,7 +37,7 @@ export interface MinigameCtx {
 
 /**
  * What `run(ctx)` may resolve with: the values of the flags its command `writes`, whether the player won or skipped.
- * The engine sets the declared ones that hold a string, a finite number or a boolean, and nothing else. Since (next,
+ * The engine sets the declared ones that hold a string, a finite number or a boolean, and nothing else. Since (4.8.0,
  * #577). @extension
  */
 export interface MinigameEnd {

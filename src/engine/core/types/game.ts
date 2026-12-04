@@ -115,7 +115,7 @@ export interface PlaceDef {
   /** "!" shown while this condition is true. */
   news?: Cond;
   /**
-   * Where this place's "!" sits (next, #573), overriding the map's `newsAt`: its centre at `pos` plus `[dx, dy]`, in %
+   * Where this place's "!" sits (4.8.0, #573), overriding the map's `newsAt`: its centre at `pos` plus `[dx, dy]`, in %
    * of the region's image like `pos`. A place that `joins` another's pin uses that place's instead (as for `pos`).
    */
   newsAt?: [number, number];
@@ -126,7 +126,7 @@ export interface PlaceDef {
  * layer is an image id in which `{flag}` stands for the flag's value (`'doodle/hair-{avatar_hair}-{avatar_colour}'`); a
  * layer is left out while one of its flags is unset, false, empty or `'none'` (or holds anything but letters, digits,
  * `_` and `-`). The layers are drawn bottom first, each over the whole canvas, the size of the first one drawn: draw
- * them on one canvas, aligned (the asset step keeps their full canvas, untrimmed). Since (next, #575).
+ * them on one canvas, aligned (the asset step keeps their full canvas, untrimmed). Since (4.8.0, #575).
  * @public
  */
 export interface StackDef {
@@ -152,7 +152,7 @@ export interface MapDef {
    */
   pins?: 'faces' | 'hidden' | 'dots';
   /**
-   * How the places that join one pin (`joins`) are shown (next, #569): `row` (the default) puts their faces side by side
+   * How the places that join one pin (`joins`) are shown (4.8.0, #569): `row` (the default) puts their faces side by side
    * on the pin, which widens; `bubble` keeps a pin with several open places the size of one: one face (the host's
    * `portrait`, else the first open place's) with a count badge, its "!" when any of them has news, "here" when the hero
    * is at any of them. A tap opens a bubble beside the pin with a row per open place (its portrait or the pin icon, its
@@ -161,7 +161,7 @@ export interface MapDef {
    */
   joined?: 'row' | 'bubble';
   /**
-   * Where every place's "!" sits (next, #573), unless the place has its own `newsAt`: its centre at the place's `pos`
+   * Where every place's "!" sits (4.8.0, #573), unless the place has its own `newsAt`: its centre at the place's `pos`
    * (the pin's anchor: the needle's tip on `faces`, the spot's middle on `dots` and `hidden`) plus `[dx, dy]`, in % of
    * the region's image like `pos`; `[0, 0]` puts it on the place. Unset, the "!" keeps its place in the pin's box
    * (beside the standing hero's head on `dots`). The bubble's rows and the "Where to?" list do not use it.
@@ -284,7 +284,7 @@ export interface GameDef {
   characters: Record<Id, CharacterDef>;
   items: Record<Id, ItemDef>;
   /**
-   * Images stacked from layers whose names come from flags (next, #575), by id: the id is used wherever an image id
+   * Images stacked from layers whose names come from flags (4.8.0, #575), by id: the id is used wherever an image id
    * is (an item's `icon`, a `portrait`, a prop's `img`…), and the player composes it from the state when drawing it.
    */
   stacks?: Record<Id, StackDef>;

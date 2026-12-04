@@ -9855,3 +9855,141 @@ override breaks the PWA precache; `keyOf` in the Open Badges verifier, which rea
 
 → next: the candidate started by the release's merge, then `npm run release -- 4.7.4`; the two `(next)` marks in
 `docs/dev/threat-models/` (`email.md`, `open-badge.md`), in a folder `next-mark` does not read, unwritten since 4.7.3.
+
+## #386 · 2026-12-04 · Claude · proposal · a choice bubble for a crowded map pin
+
+Clever Onboarding's map of France has cities with several places, each joining its city's pin (`joins`, 4.4.0): Brest
+2, Paris 3, Nantes 4 (the Nantes host without a portrait). The row of faces widened each pin until Nantes covered
+Angers and Paris covered Troyes, unreadable at 844 x 390. The child-region zoom could not help: it leads only to the
+first open child region.
+
+`MapDef.joined` (`'row' | 'bubble'`, default `'row'`), named like `pins` (a plural noun saying how a kind of thing is
+drawn) after the words the docs use for these places. With `'bubble'`, `openMap` (`dom/map-view.ts`) draws a group of
+two or more open places as one `button.pin.grouped` of a single face's width: one face (the host's first portrait when
+the host is open, else the first open member's first portrait, else the pin icon), or one bare spot (`mark` of the
+current place when the hero is there) on `hidden` / `dots`, in a `span.facewrap` with `span.count` (none on `hidden`);
+the needle at its usual width; `aria-label` "<host name> (n)", `aria-haspopup="dialog"`, `aria-expanded`. A tap opens
+`div.mapbubble` (role dialog, named after the host) in the map's layer, a `button.bubrow` per open member (face or pin
+icon, `.name`, the news image or a "!", `.here` and `aria-current` on the current place), placed by `placeBubble` above
+the pin, below when there is no room, clamped 4 px inside the layer (CSS `max-height` and scroll as a last resort). A
+row closes the bubble and calls `go(id)`, the same path as a face. `trapFocus` (Escape gives the focus back to the
+pin), `roving` on the rows and a capturing `pointerdown` outside close it; `draw()` and `cleanup()` close it too. The
+game's Escape handler (`dom/input.ts`) closes an open bubble before the map, wherever the focus is. The validator
+refuses another value (`validate/map.ts`); the presentation fingerprint takes `joined` (absent, the hash is
+unchanged). Tested in `tests/dom/map-choice-bubble.test.ts` (one pin, its face, badge, "!", here, the rows, travel,
+closing by tap outside, Escape in the bubble and from the game's keyboard, the single place, the list, the default,
+dots and hidden, the validator); checked in Chrome at 844 x 390 on the demo with three places joined to the market
+(faces and dots, closed and open).
+
+→ next: nothing.
+
+
+## #387 · 2026-12-04 · Claude · proposal · the map's "!" placed relative to its place
+
+On Clever Onboarding's map of France (`pins: 'dots'`), Paris' "!" floated far above the city, and between Nantes and
+Angers, about 80 km apart, a "!" sat between the two dots: nobody could tell whose it was. The marker's place was fixed
+in the CSS (`.pin .news`: right -35% and top -30% of the pin's box, right -5% and top -45% on dots, beside the head of
+the standing hero), the same for every place.
+
+`MapDef.newsAt` and `PlaceDef.newsAt` (`[dx, dy]`), named after the place's `news` condition, "at" rather than "pos"
+because it is an offset from the place, not a position on the map. Units: the centre of the marker at the pin's anchor
+(its `pos`, the host's for a joined group) plus the offset, in % of the region's image like `pos`. An offset from the
+anchor means the same on `faces`, `dots` and `hidden`; one from today's spot would have meant a different thing on each.
+`openMap` (`dom/map-view.ts`) takes the host place's `newsAt`, else the map's; with one, the marker is a `span.newsat` in
+the map's layer (not in the pin), `left`/`top` at the anchor plus the offset, `translate(-50%, -50%)`, the width of the
+marker on a one-face pin (60% of a face, 50% on bare pins), `z-index` 6 above the pins and the standing hero,
+`pointer-events: none`, the `img.news` inside it bobbing as before (none under `prefers-reduced-motion`). On `dots` the
+standing hero then draws no "!" beside the head. Without one, the code path is the old one, untouched. The bubble's rows
+and the list keep theirs. The validator refuses a value that is not two finite numbers, on the map and on each place
+(`validate/map.ts`); the presentation fingerprint takes both (absent, the hashes are unchanged); `map` is classed whole in
+`ir-fields.ts`, so nothing there. Tested in `tests/dom/map-news-at.test.ts` (unset on faces, dots and hidden, the map's
+value, a place's override and `[0, 0]`, a place alone, joined row and bubble, the standing hero, the list, the
+validator); checked in Chrome at 844 x 390 on the demo, before and after a `newsAt` on the garden, on dots and on faces.
+
+→ next: nothing.
+
+
+## #388 · 2026-12-04 · Claude · proposal · images stacked from layers named by flags
+
+Clever Onboarding's Brest scene has the hero draw an avatar from Horacio's hand-drawn doodle layers (face, t-shirt, eyes,
+mouth, eyebrows, hair, glasses, facial hair, 499 x 499, pre-aligned), the choices in flags, and wants that drawing,
+not a fixed icon, in the bag, then on portraits, props and cutscene images. Over 100,000 combinations: no image made in
+advance. Every image slot took a fixed id of the manifest.
+
+`GameDef.stacks: Record<Id, StackDef>`, `StackDef = { layers: string[] }`, named once and used by id, rather than an
+object in each image slot: one definition for the icon, the portrait and the prop, and no slot's type changes (every
+tool that reads an image id as a string keeps working, and a game without stacks keeps its hashes). `core/stacks.ts`
+(pure): `resolveStack` (a layer's `{flag}` replaced by the flag's value, the layer left out when a flag is unset,
+false, empty, `'none'` or not a name), `layerMatcher` and `stackFiles` (a layer as a pattern over the image ids),
+`layerFlags`, `isLayer`. `dom/stacks.ts`: `StackPainter`, which the `AssetBank` asks first (`img`, `size`): the
+combination's data URL composed in a canvas (`canvasCompose`, each layer over the whole canvas, the first layer's size,
+a layer that fails to load left out), cached per combination (24 kept), the stack's last image meanwhile (or a
+transparent pixel), `onReady` redrawing the bag and the room; without a 2D canvas the first layer stands for it. The
+bag's slots now refresh their icon's `src` when it changes under the same id, and a flag change redraws the bag when the
+game has stacks. `tools/refs.ts` lists the layers (`layers`) and drops stack ids from `images`; `tools/assets.py`
+globs each layer's pattern in the image sources and prepares every match untrimmed (scaled alike, so layers of one
+canvas stay aligned). The asset graph replaces a stack's id by the manifest files its layers match, in every scope. The
+validator (`validate/stacks.ts`): a stack's id is an image, a stack has layers, each layer is an image id with
+placeholders matching a manifest image, the id is not also a file; a layer's flags count as read, and the lint's
+`shownFlags` takes them. Fingerprint: `stacks` in the presentation when present; `ir-fields`: presentation. Tested in
+`tests/stacks.test.ts` (resolving, matching, refs, graph, validator, flags read, fingerprint),
+`tests/dom/stacked-images.test.ts` (the bag's icon, a flag change with the old image meanwhile, the cache, a blank
+stack, no canvas) and `tests/stack-assets.test.ts` (assets.py, in `test:assets`); checked in Chrome at 844 x 390 on the
+demo with a four-layer stack as the shell phone's icon, two combinations.
+
+→ next: Clever Onboarding applies it as a patch for the avatar item; a per-layer `if` condition if a game needs one.
+
+
+## #389 · 2026-12-04 · Claude · proposal · flags in and out of a minigame
+
+Clever Onboarding's Brest scene has an avatar builder that starts from the hero chosen (`heros`) and the avatar's
+current layers, and stores nine choices in flags that a stacked image (#575) draws; its CFP builder shows only the
+cards the nine mission flags earned. A minigame had params (static, from the content) and a result, nothing else.
+
+`{ minigame, reads?: Id[], writes?: Id[] }`, declared on the command rather than on the minigame: the same minigame can
+serve two scenes with other flags, and the validator, the graph and the replay see the lists in the content.
+`core/minigame-io.ts` (pure): `minigameInputs` (the values of both lists, an unset flag absent), `isFlagValue`,
+`minigameWrites` (the declared flags among the values, never `minigame.*`, each a string, a finite number or a
+boolean). The handler gives `io` only when the command names flags (a command without them calls the presenter as
+before, records nothing new), sets the kept values with `set` (the journal says `flagChanged`) before the result, and
+adds them to the solver's reads and writes. `SessionRuntime.minigame` passes `io.flags` to the presenter, keeps
+`out.flags` to `writes`, records them in `SessionEntry.mgf` aligned with `mg` (null for a minigame without lists), and
+on a replay takes the recorded values through `minigameWrites` again (an undeclared value fed back is left out). The
+DOM presenter puts a copy in `MinigameCtx.flags` and returns `{ result, flags }` from what `run` resolved with
+(`Minigame.run` now `Promise<void | MinigameEnd>`, additive). Validator: `validate/minigame-flags.ts`
+(`minigameChecks`, which takes the unknown-minigame check too, so `validate.ts` stays at its cap). Puzzle graph:
+`reads` edges from the read flags, `produces` edges to the written ones; `monotonicThings` counts written flags as
+never monotonic; the objectives check counts them as set. Studio: two lists of flag ids. No fingerprint field: the
+command is in the IR as written, so only a game using the lists changes its hash. Tested in
+`tests/minigame-flags.test.ts` (values given, set, filtered, recorded, replayed and filtered again, no lists as before,
+headless, validator, graph and lint) and `tests/dom/minigame-flags.test.ts` (`ctx.flags` and the values after a win
+and a skip, in the player); checked in Chrome at 844 x 390 on the demo with a temporary two-face builder.
+
+→ next: Clever Onboarding applies it as a patch for the avatar and CFP minigames.
+
+## #390 · 2026-12-04 · Claude · release · 4.8.0 "Portraits": TODO(release)
+
+- **The request**: TODO(release)
+- **What ships**: the pull requests merged since v4.7.4, oldest first: #567 (Dependencies (#566): the minor-and-patch
+  group, with the Studio Server's lock), #568 (Build(deps): Bump numpy from 2.5.4 to 2.5.5), #570 (Map: a choice bubble
+  for the places that join one pin (#569)), #571 (Build(deps): Bump cross-spawn from 7.0.6 to 7.1.2), #572
+  (Build(deps-dev): Bump terser from 5.51.2 to 5.51.4), #574 (Map: the news marker placed relative to its place (#573)),
+  #576 (Images: stacked from layers whose names come from flags (#575)), #578 (Minigames: a minigame reads and writes
+  the flags its command names (#577)), #579 (Wiki: the upgrade-notes page for 4.8, ahead of 4.8.0 "Portraits").
+- **Fragments**: 5 assembled by `npm run release -- prepare 4.8.0`, on main at `3c454790`: `566-minor-and-patch`,
+  `569-map-choice-bubble`, `573-map-news-at`, `575-stacked-images`, `577-minigame-flags`; the intro and the README line
+  from the `### Release` lines of `569-map-choice-bubble`, `573-map-news-at`, `575-stacked-images`,
+  `577-minigame-flags`.
+- **Upgrade notes**: "From 4.7.4 to 4.8.0" in `install.upgrade-notes-4-8`, both languages, appended by `prepare` from
+  the release's CHANGELOG bullets, to rewrite for a reader upgrading.
+- **Reviews**: folded by `prepare` from `changes/4-8-upgrade-notes.acks.json`,
+  `changes/569-map-choice-bubble.acks.json`, `changes/573-map-news-at.acks.json`,
+  `changes/575-stacked-images.acks.json`, `changes/577-minigame-flags.acks.json`: 15 translation pairs (15 with an AI's
+  record only, D56); 6 pending acks not kept, their text changed since they were read (listed by `prepare`).
+- **Fixtures**: golden save demo-4.8.0, reference run, quality baseline, written by `prepare` (the release's own write,
+  `quality:baseline -- --release --dist`).
+- **Passes**: sheet 4.8.0, the 22 of 4.7.4, none new.
+- **Signature**: the tag is signed with an SSH key `.github/allowed_signers` names (`npm run release -- 4.8.0` refuses
+  any other).
+
+→ next: TODO(release)

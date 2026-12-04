@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// A choice bubble for the places that join one pin (next, #569). `map.joined: 'bubble'`: a pin with several open places
+// A choice bubble for the places that join one pin (4.8.0, #569). `map.joined: 'bubble'`: a pin with several open places
 // is one pin of normal size, one face and a count badge, "!" when any of its places has news, "here" when the hero is at
 // any of them; a tap opens a bubble with a row per open place (its portrait or the pin icon, its name, its "!", the
 // current one marked), each row travelling as a face does. A tap outside, the map's back button or Escape closes it.

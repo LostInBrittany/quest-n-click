@@ -43,7 +43,7 @@ export type MinigameTranscript = CodeWheelTranscript;
 export interface MinigameOutcome {
   result: MinigameResult;
   transcript?: MinigameTranscript;
-  /** The values it ends with for the flags its command `writes` (next, #577); the engine keeps the declared ones. */
+  /** The values it ends with for the flags its command `writes` (4.8.0, #577); the engine keeps the declared ones. */
   flags?: Record<Id, Value>;
 }
 
@@ -79,7 +79,7 @@ export type SessionEntry = (
    */
   mgt?: (MinigameTranscript | null)[];
   /**
-   * The flags they set (next, #577), aligned with `mg` (null for a minigame whose command writes none): fed back on a
+   * The flags they set (4.8.0, #577), aligned with `mg` (null for a minigame whose command writes none): fed back on a
    * replay and kept to the command's `writes` again. Absent when no command of the entry writes flags.
    */
   mgf?: (Record<Id, Value> | null)[];

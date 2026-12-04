@@ -489,17 +489,22 @@
    "ended": true,
    "inputs": 7,
    "last": "23325ca7"
+  },
+  "demo-4.8.0.json": {
+   "ended": true,
+   "inputs": 7,
+   "last": "23325ca7"
   }
  },
  "surface": {
   "api": "248989293877698f"
  },
  "tests": {
-  "files": 444,
-  "declarations": 4115
+  "files": 451,
+  "declarations": 4160
  },
  "bundle": {
-  "initialJsKB": 140,
-  "initialJsBytes": 143246
+  "initialJsKB": 142,
+  "initialJsBytes": 145387
  }
 }

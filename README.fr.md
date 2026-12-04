@@ -31,7 +31,7 @@ ou Linux. Le moteur s'installe depuis l'archive d'une release, ou depuis npm à 
 est une fois approuvée par un propriétaire) :
 
 ```bash
-T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.7.4/quest-n-click-4.7.4.tgz
+T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.8.0/quest-n-click-4.8.0.tgz
 npx --package=$T quest-n-click create mon-jeu "Mon jeu" --engine=$T
 cd mon-jeu && npm install
 npm run assets && npm run dev        # y jouer ; puis npm run verify, npm run build
@@ -90,9 +90,9 @@ Chaque partie n'est promise que jusqu'où elle est testée ([Stabilité et suppo
 
 « Limité » veut dire que des machines le testent mais qu'aucune personne ne l'a encore confirmé sur de vrais appareils
 ([Passes de terrain](https://github.com/Quest-n-Click/quest-n-click/wiki/FR-Contribuer-Passes-De-Terrain)). Seule la dernière version mineure reçoit des correctifs.
-Aujourd'hui : <!-- metric:tests -->4115<!-- /metric --> déclarations de tests unitaires, le jeu de référence prouvé
+Aujourd'hui : <!-- metric:tests -->4160<!-- /metric --> déclarations de tests unitaires, le jeu de référence prouvé
 en <!-- metric:referenceStates -->288<!-- /metric --> états, une première visite de
-<!-- metric:initialJsKB -->140<!-- /metric --> Ko de JavaScript compressé.
+<!-- metric:initialJsKB -->142<!-- /metric --> Ko de JavaScript compressé.
 
 <a name="documentation"></a>
 
@@ -111,7 +111,7 @@ Toute la documentation est [le wiki](https://github.com/Quest-n-Click/quest-n-cl
 
 ## Releases
 
-Release actuelle : [v4.7.4 (Signposts)](https://github.com/Quest-n-Click/quest-n-click/releases/tag/v4.7.4) : Un petit correctif : sur ordinateur, les boutons d'outils se nomment sous la souris et gardent leur taille avec plusieurs personnages jouables, et le Studio Server passe à des versions plus récentes de ses bibliothèques de connexion.
+Release actuelle : [v4.8.0 (Portraits)](https://github.com/Quest-n-Click/quest-n-click/releases/tag/v4.8.0) : Une carte dont les villes ont plusieurs lieux peut montrer chaque ville comme une seule épingle de taille normale qui ouvre une bulle de choix, lisible sur un téléphone. Le marqueur de nouveauté d'une carte peut être placé par rapport à son lieu, pour qu'une carte chargée montre à quel lieu appartient chaque « ! ». Une image peut être empilée à partir de calques nommés par des drapeaux, pour qu'un avatar composé par le joueur s'affiche dans le sac, sur un portrait ou sur un accessoire sans aucune image faite à l'avance. Un mini-jeu peut lire des drapeaux de l’histoire et écrire ceux que sa commande nomme : un atelier d’avatar ou un jeu de cartes gagnées travaille avec l’histoire.
 Toutes les releases précédentes sont dans le [CHANGELOG](CHANGELOG.md).
 
 ## Licences

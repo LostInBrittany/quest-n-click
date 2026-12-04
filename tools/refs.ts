@@ -6,7 +6,7 @@ import type { GameModule } from './game';
 export interface Refs {
   images: string[];
   /**
-   * The layers of the stacked images (next, #575), as written (`doodle/hair-{avatar_hair}-{avatar_colour}`):
+   * The layers of the stacked images (4.8.0, #575), as written (`doodle/hair-{avatar_hair}-{avatar_colour}`):
    * tools/assets.py prepares every source file each one matches, untrimmed, so the layers stay aligned.
    */
   layers: string[];
@@ -125,7 +125,7 @@ export function collectRefs({
       Object.entries(sc.stems).map(([k, f]) => [`${id}.${k}`, f]),
     ),
   );
-  // A stacked image's id is used as an image but is no file: its layers are (next, #575).
+  // A stacked image's id is used as an image but is no file: its layers are (4.8.0, #575).
   const stacks = game.stacks ?? {};
   return {
     images: [...images].filter((id) => !stacks[id]).sort(),

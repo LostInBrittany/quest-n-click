@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Where the map's news marker sits (next, #573). `newsAt: [dx, dy]`, on the map (every place) or on a place (its own): the
+// Where the map's news marker sits (4.8.0, #573). `newsAt: [dx, dy]`, on the map (every place) or on a place (its own): the
 // centre of the "!" relative to the place's `pos`, in % of the map like `pos`, whatever the pin style. A pin that
 // several places join takes its own place's value. Unset, the "!" stays where it always was (in the pin's box, or beside
 // the standing hero's head). The bubble's rows and the list keep theirs; the validator wants two finite numbers.

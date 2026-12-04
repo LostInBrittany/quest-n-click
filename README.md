@@ -30,7 +30,7 @@ Linux. The engine installs from a release's archive, or from npm since 4.5.2 (ea
 approves it):
 
 ```bash
-T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.7.4/quest-n-click-4.7.4.tgz
+T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.8.0/quest-n-click-4.8.0.tgz
 npx --package=$T quest-n-click create my-game "My Game" --engine=$T
 cd my-game && npm install
 npm run assets && npm run dev        # play it; then npm run verify, npm run build
@@ -88,9 +88,9 @@ Each part is promised only as far as it is tested ([Stability and support](https
 
 "Limited" means machines test it but no person has confirmed it on real devices yet
 ([Field passes](https://github.com/Quest-n-Click/quest-n-click/wiki/EN-Contribute-Field-Passes)). Only the latest minor version gets fixes. Today:
-<!-- metric:tests -->4115<!-- /metric --> unit test declarations, the reference game proved in
+<!-- metric:tests -->4160<!-- /metric --> unit test declarations, the reference game proved in
 <!-- metric:referenceStates -->288<!-- /metric --> states, a first visit of
-<!-- metric:initialJsKB -->140<!-- /metric --> KB of JavaScript, gzipped.
+<!-- metric:initialJsKB -->142<!-- /metric --> KB of JavaScript, gzipped.
 
 <a name="documentation"></a>
 
@@ -109,7 +109,7 @@ The whole documentation is [the wiki](https://github.com/Quest-n-Click/quest-n-c
 
 ## Releases
 
-Current release: [v4.7.4 (Signposts)](https://github.com/Quest-n-Click/quest-n-click/releases/tag/v4.7.4): A small patch: on a computer, the tool buttons name themselves under the mouse and keep their size with several playable characters, and the Studio Server moves to newer sign-in libraries.
+Current release: [v4.8.0 (Portraits)](https://github.com/Quest-n-Click/quest-n-click/releases/tag/v4.8.0): A map whose cities hold several places can show each city as one pin of normal size that opens a choice bubble, readable on a phone. A map's news marker can be placed relative to its place, so a crowded map shows which place each "!" belongs to. Images can be stacked from layers named by flags, so a player-made avatar shows in the bag, on a portrait or on a prop without a single image made in advance. A minigame can read story flags and write the ones its command names, so an avatar builder or a deck of earned cards works with the story.
 Every earlier release is in the [CHANGELOG](CHANGELOG.md).
 
 ## Licences

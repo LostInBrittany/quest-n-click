@@ -1,4 +1,4 @@
-// The validator's checks of a `{ minigame }` command (next, #577 for its flags): the minigame is known, and its `reads`
+// The validator's checks of a `{ minigame }` command (4.8.0, #577 for its flags): the minigame is known, and its `reads`
 // and `writes` are lists of flag ids, each named once, `writes` never the minigame's own result `minigame.<id>`. A
 // written flag counts as set (the story may read it), a read or written one as read (the minigame is given it).
 import type { Cmd } from '../../core/types';

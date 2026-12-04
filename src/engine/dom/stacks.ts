@@ -1,4 +1,4 @@
-// The player's side of stacked images (next, #575): the bank answers a stack's id (`GameDef.stacks`) with an image
+// The player's side of stacked images (4.8.0, #575): the bank answers a stack's id (`GameDef.stacks`) with an image
 // composed in a canvas from the layers the flags name (core/stacks.ts), cached per combination. A combination not yet
 // composed keeps the stack's last image (or a transparent one) and asks for it; once it is ready, `onReady` redraws.
 import { resolveStack } from '../core/stacks';

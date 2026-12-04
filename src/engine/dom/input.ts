@@ -20,7 +20,7 @@ export function onKey(app: App, e: KeyboardEvent) {
       dim.remove();
       return;
     }
-    // The bubble of a map pin's places (next, #569) closes first, wherever the focus is.
+    // The bubble of a map pin's places (4.8.0, #569) closes first, wherever the focus is.
     const bubble = app.scene.querySelector<HTMLElement>('.overlay.mapview .mapbubble');
     if (bubble) {
       bubble.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
@@ -346,7 +346,7 @@ export function renderInv(app: App) {
         if (e.pointerType === 'mouse' && !app.engine.busy) app.sentence(id);
       };
     } else {
-      // A stacked icon (next, #575) changes with the flags under the same id.
+      // A stacked icon (4.8.0, #575) changes with the flags under the same id.
       const im = b.querySelector('img');
       const url = app.bank.img(it?.icon ?? id);
       if (im && im.getAttribute('src') !== url) im.src = url;

@@ -63,7 +63,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
   // hero standing on the current place.
   const dots = map.pins === 'dots';
   const bare = dots || map.pins === 'hidden';
-  // The places of one pin (`joins`) as a bubble (next, #569): the pin keeps one face's size and opens a list.
+  // The places of one pin (`joins`) as a bubble (4.8.0, #569): the pin keeps one face's size and opens a list.
   const joinedBubble = map.joined === 'bubble';
   const posOf = (q: PlaceDef) => (q.joins ? (map.places[q.joins]?.pos ?? q.pos) : q.pos);
   // The hero standing on the current place (`dots` only): the character the player plays now, their first `idle`
@@ -223,7 +223,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
         let b: HTMLElement;
         let width = size * 1.1 * (1 + 0.6 * (n - 1));
         if (grouped) {
-          // Several places as a bubble (next, #569): one button the size of a one-face pin, one face (the host's
+          // Several places as a bubble (4.8.0, #569): one button the size of a one-face pin, one face (the host's
           // portrait when it is open and has one, else the first open place's that has one, else the pin icon) or one
           // spot, and the count of places (no badge on `hidden`, which draws nothing). A tap opens the bubble.
           width = size * 1.1;
@@ -276,7 +276,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
           b.insertAdjacentHTML('beforeend', needle);
         }
         Object.assign(b.style, { left: `${at[0]}%`, top: `${at[1]}%`, width: `${width}%` });
-        // Where the "!" sits (next, #573): with a `newsAt` (the pin's own place's, else the map's), its centre at the
+        // Where the "!" sits (4.8.0, #573): with a `newsAt` (the pin's own place's, else the map's), its centre at the
         // pin's `pos` plus that offset, in % of the map, on top of the pin (and of the hero standing there), the size it
         // has on a one-face pin. Unset, in the pin's box as before, or beside the standing hero's head (`dots`).
         const newsAt = (map.places[host] ?? members[0]![1]).newsAt ?? map.newsAt;
@@ -360,7 +360,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
       list.append(back);
       queueMicrotask(() => list.querySelector<HTMLElement>('.choice')?.focus({ preventScroll: true }));
     };
-    // The bubble of a pin's places (next, #569): a row per open place, anchored to the pin and kept inside the map.
+    // The bubble of a pin's places (4.8.0, #569): a row per open place, anchored to the pin and kept inside the map.
     // Focus goes to its first row; Escape closes it and gives the focus back to the pin; a tap outside closes it.
     const openBubble = (b: HTMLElement, name: string, members: readonly [Id, PlaceDef][]) => {
       closeBubble();
@@ -513,7 +513,7 @@ export async function openMap(app: App, state: GameState): Promise<Id | null> {
 }
 
 /**
- * Puts the bubble of a pin's places (next, #569) above its pin, or below when there is no room above, centred on it and
+ * Puts the bubble of a pin's places (4.8.0, #569) above its pin, or below when there is no room above, centred on it and
  * kept inside the map's layer (4 px from its edges). Without a layout (no size), the CSS place stands.
  */
 function placeBubble(box: HTMLElement, pin: HTMLElement, layer: HTMLElement) {

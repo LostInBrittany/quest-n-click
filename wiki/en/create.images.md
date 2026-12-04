@@ -279,7 +279,7 @@ After the first visit the game caches every image and sound for offline play (`o
 `npm run weight` checks them, and a release requires them: see [Build and release](create.build-release.md).
 
 <a name="stacks"></a>
-<!-- applies: next.. since next -->
+<!-- applies: 4.8.0.. since 4.8.0 -->
 
 ## Stacked images: a picture made from the player's choices
 

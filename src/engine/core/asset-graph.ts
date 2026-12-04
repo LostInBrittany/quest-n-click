@@ -316,7 +316,7 @@ export function assetGraph(
   for (const m of Object.values(a.voicesByLang ?? {})) for (const f of Object.values(m)) offline.add(`voice:${f}`);
   // An image drawn in another's place in a language (`i18n.images`): each scope that needs the source caches every
   // variant too, so a player who switches language (offline, even) finds them.
-  // A stacked image (next, #575) is no file: where it is shown, every file of the manifest its layers can name.
+  // A stacked image (4.8.0, #575) is no file: where it is shown, every file of the manifest its layers can name.
   const manifestIds = Object.keys(opts.manifest?.images ?? {});
   const variants = (keys: Iterable<string>) => {
     const out = new Set(keys);

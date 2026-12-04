@@ -6604,6 +6604,13 @@
         { "name": "wanoo", "kind": "human", "relation": "independent", "date": "2026-10-24" }
       ]
     },
+    "create.custom-minigame#flags": {
+      "enHash": "1fb8b158ab1479e9ca0b3ed5cef4a15d1d603c3fe77e3cfc1e23551acf92e7ec",
+      "frHash": "cc7fae1dbaca6b0050f4926f487be00c44b85b461758e4134bc507be8a4fde57",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
     "create.custom-minigame#overview": {
       "enHash": "d509833daee9e32f68f98fb45c7d6ce2feb9e0ecfe29ee9534fcd994f9f60aa2",
       "frHash": "e8d51e0c1e559bf68c1d206c51a15b4758f88cf294fed0313df76f793f50a5c1",
@@ -6849,10 +6856,10 @@
       ]
     },
     "create.dsl#commands": {
-      "enHash": "ae3ea7bc905e9f97416cf1448d432164fe6d0cd73282cdff84f4147750044092",
-      "frHash": "c123b186ca37e2d8961cfc45b962ddd3db20ad6fb08e952967120ae39b983073",
+      "enHash": "33ba5e1034949238ccc772aaf00a9f4404d90fce6e3f86812d113dba445acc10",
+      "frHash": "58eef6e03d55be6ed7bc1ea5cc83c4e1e772133c3c2b27db2a1a6b77905aedec",
       "reviewers": [
-        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "create.dsl#conditions": {
@@ -6864,11 +6871,10 @@
       ]
     },
     "create.dsl#field-counts": {
-      "enHash": "6ad6d56993ff76222e8427b94b0999c180b28dfec790354d22640bf8a7b3fd0d",
-      "frHash": "bf7e3581757c797d9065f6c1165da2ea0d0368578b887a76592e2def45fff5fe",
+      "enHash": "d54d3de5ae2cd3c18746e5cbba9f390ec9305d65f07bd1dc1f67d5ced1d1d8db",
+      "frHash": "0426002f070df41a3dde9a95009e5e657276186ba694342f0bb6c2444a406ed2",
       "reviewers": [
-        { "name": "claude-4.5-writers", "kind": "ai", "relation": "author", "date": "2026-10-23" },
-        { "name": "wanoo", "kind": "human", "relation": "independent", "date": "2026-10-24" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "create.dsl#game-as-data": {
@@ -7668,6 +7674,13 @@
         { "name": "wanoo", "kind": "human", "relation": "independent", "date": "2026-10-24" }
       ]
     },
+    "create.images#stacks": {
+      "enHash": "f52dbc4073468deece7c86994cca1e6c297815ae91fbeb2c1a7d86dfd42409f7",
+      "frHash": "00e891a01ba40be2df80b1d33927b527979ec99bb51e4424bcf46ab66ad0af4b",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
     "create.images#steps": {
       "enHash": "409aab20f3bd0c9d7a97434cf080eb7c5786b8294368b3a910b8e2326ca2a6ed",
       "frHash": "408e7da7eedb12861d2c1e78ce5fdf89c9c2fa04217969263522d19016aaa029",
@@ -7946,11 +7959,10 @@
       ]
     },
     "create.minigames#skip-and-failure": {
-      "enHash": "b526430cde57402784d2065836b305b4afbf9a27fb3c7c0c34bbe281075b85a1",
-      "frHash": "3f49cafc5804ec3e3fa42d23c54555d643b049c59f5eddd5f58e2d5da588b252",
+      "enHash": "95972b09c8433bb14217ce79389334d6d33cf304283de7ce9a29963f26af4bc1",
+      "frHash": "f0d6579b7bbde70573b4f2547ffbb61b4291b391fbc9a6983f0357b13b9258ca",
       "reviewers": [
-        { "name": "claude-4.5-writers", "kind": "ai", "relation": "author", "date": "2026-10-23" },
-        { "name": "wanoo", "kind": "human", "relation": "independent", "date": "2026-10-24" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "create.minigames#stroke": {
@@ -10878,6 +10890,13 @@
         { "name": "Claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
       ]
     },
+    "create.world-map#bubble": {
+      "enHash": "cdaef7ebdb6d809f77b2fc4cd8719c771070099f566251bc8519e0b843fe43be",
+      "frHash": "c398ff15e2ce3fba61038b9a6013ef6627b479f8d24bd629c6cf12f30cb5a59a",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
     "create.world-map#design": {
       "enHash": "e6bc90b17d8286f930eb40454abd15dc0c30f229bb039a1360214d9aa025ecab",
       "frHash": "1af45a07d6a0b94f45c590a87cd0e60abc240c31ae1701155bf4a989e7acb3ad",
@@ -10887,10 +10906,17 @@
       ]
     },
     "create.world-map#map": {
-      "enHash": "2640533bd9e569dae1ac0b30861a6b7e63fb943c0cbf262005c5a9200e0d7698",
-      "frHash": "7c337c106fae9d248de6a4b4ffe2558a31c0c38b8db9c9d524345b323d2aacf6",
+      "enHash": "e28b054575d84f380659ab40a220532e4fdc43ca5dc3c38134599568cd1feec9",
+      "frHash": "734887dd06d834b6727b0de8fd1f5e4b35e5bab25764f1a55df0a97da0a17fc0",
       "reviewers": [
-        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-11-04" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
+      ]
+    },
+    "create.world-map#news-at": {
+      "enHash": "85f03b698677bdcfba70405e5f63dd208affb7a68a408971f82cfa0e238091d3",
+      "frHash": "89f0f8bd23d8a5414c43036801710d7c801dc81f02d3c29abd99c87e07002d53",
+      "reviewers": [
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "create.world-map#pins": {
@@ -10947,10 +10973,10 @@
       ]
     },
     "engine.api#content-reference": {
-      "enHash": "cd2a49cac58667c059940e10bc61926861da66779fee1fb50e18195c9ef3a316",
-      "frHash": "cac024173b78009f73a6439e62b19b79aee2d5cf7589f7aad7ddbcc5e72e572d",
+      "enHash": "0269cffc2374a8912a5562b386641285f38c88b54e02b7f228149e6f8657abe2",
+      "frHash": "bf8fa788ac7018bf6ab5918a0c262b1b4a9316b5c386eceb81f296e0d059306e",
       "reviewers": [
-        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "engine.api#minigames": {
@@ -10961,10 +10987,10 @@
       ]
     },
     "engine.api#minigames-reference": {
-      "enHash": "eae62a23b530700ae8027a5a543c93d384d8a1373b31b4fd38da4a031cb6e341",
-      "frHash": "2157a4ec0a45035d99c5b04414812414786094c92e3e997c0be647dea3bff604",
+      "enHash": "3700f902c304ccdf44de7ca3ae4617466682afd911040df024009a42163cfdd5",
+      "frHash": "f1a36c786734e1a063493a48e4121dcaf47241e4718b321e3c982d83ec026e8b",
       "reviewers": [
-        { "name": "claude-283-scoped", "kind": "ai", "relation": "author", "date": "2026-10-24" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "engine.api#overview": {
@@ -12385,10 +12411,10 @@
       ]
     },
     "install.upgrade#context-and-versions": {
-      "enHash": "4e504e39ddd3ce0d120b2f4573d5a503998d6b95d7460c6dad25f4601a882e46",
-      "frHash": "f870a334442078384d9467ecd323942434d913f20af8976aebcff1eb8c5eb025",
+      "enHash": "12c4a0265942d8d20292b911e253fa4aecc04ab6255f6e31253697f5eecb681d",
+      "frHash": "02fa9e90008ae09d42b49f71aa0f2463e644157a5f8108718313d573d377d3d3",
       "reviewers": [
-        { "name": "Claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
     },
     "install.upgrade#engine-repository": {
@@ -12447,10 +12473,10 @@
       ]
     },
     "install.upgrade#references": {
-      "enHash": "c8b09f1b4382e3cffc34bb0188f53792aff4898e07511ac3be2b196485867985",
-      "frHash": "7d8f78a110b612fd6060f08b72ffb2a5b0914ab20beb40bc24bcda980eb71161",
+      "enHash": "c1b0852584c0cd78d7c7447c4c019d7f0c312ba845a16851765a9b83f730b1ca",
+      "frHash": "a1986ca9d471549358c741bad5cfcf84f2e7c67e1ea863cd72599cd9c95cb568",
       "reviewers": [
-        { "name": "Claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
     },
     "install.upgrade#saves": {
@@ -12868,6 +12894,13 @@
       "frHash": "9db5288f97c7bdc97b389cc179b41d8bfc08c765ad62fa9ef0be63c3ada8968d",
       "reviewers": [
         { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-11-30" }
+      ]
+    },
+    "install.upgrade-notes-4-8#_lead": {
+      "enHash": "cb5fe72537744c36de4929f7963c9d95f31eb498dc94a8884d16a6ee3ef266e3",
+      "frHash": "b8355d960ac66a269e28a3633714c22dfbe66adda4fe46a77527a10dfb3a8317",
+      "reviewers": [
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
     },
     "install.upgrade-notes-v2-to-v3#_lead": {
@@ -17228,10 +17261,10 @@
       ]
     },
     "reference.npm-scripts#test-assets": {
-      "enHash": "334608a290d5c9aa89a00cbf0642822955e501f961080165bf8239229e9fc85a",
-      "frHash": "832052558004b01cdb99fa826afdd927847c28d3531f98b2e997b711679acbb2",
+      "enHash": "b13aa3a3e267ecd87ef209aa7799abbae4b06262f12a61a4c81ae1b2fbb957a9",
+      "frHash": "1fcf25cc23faa17666071d2da7cce1d44bb4e952be660a1a1d3eb1b7b0f7a198",
       "reviewers": [
-        { "name": "claude-opus-5.5", "kind": "ai", "relation": "author", "date": "2026-10-25" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "reference.npm-scripts#test-coverage": {
@@ -17297,10 +17330,10 @@
       ]
     },
     "reference.npm-scripts#test-node": {
-      "enHash": "a8582a48b1951aa37ffb7148f9174420323818fd6b2139e1c668d0e059488020",
-      "frHash": "e71332adcee460b3df41e0046425196eb829f2c76f4496c76f8525ce6151a7ac",
+      "enHash": "5610c9b1f099c4ba427760e78167dadcfb01b4fb318cdff68acf1d7cc34deecf",
+      "frHash": "fb61c5e18108a9265e531083cd24cd4959e8dcdcd3cb29444e3e214ea9ddf7b2",
       "reviewers": [
-        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-11-09" }
+        { "name": "claude", "kind": "ai", "relation": "author", "date": "2026-12-03" }
       ]
     },
     "reference.npm-scripts#test-unit": {

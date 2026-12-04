@@ -181,7 +181,7 @@ export type Cmd =
   /** `screen` (4.6.0): the choice full screen over its own backdrop, the options with an `img` standing on it (ChoiceScreen). */
   | { choice: Choice[]; screen?: ChoiceScreen }
   /**
-   * A minigame. `reads` and `writes` (next, #577): flags whose current values it is given (`MinigameCtx.flags`), and
+   * A minigame. `reads` and `writes` (4.8.0, #577): flags whose current values it is given (`MinigameCtx.flags`), and
    * the flags it may set when it ends (`run` resolving with `{ flags }`): a string, a finite number or a boolean each.
    */
   | { minigame: Id; params?: Record<string, unknown>; reads?: Id[]; writes?: Id[]; then?: Cmd[] }

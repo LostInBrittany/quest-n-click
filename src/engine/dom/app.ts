@@ -109,7 +109,7 @@ export interface AppOptions {
 export class App {
   readonly engine: Engine;
   readonly bank: AssetBank;
-  /** @internal The stacked images' painter (next, #575): read by the bank, replaced in tests. */
+  /** @internal The stacked images' painter (4.8.0, #575): read by the bank, replaced in tests. */
   readonly stacks: StackPainter;
   readonly audio: Audio;
   readonly game: GameDef;
@@ -315,7 +315,7 @@ export class App {
     this.bank.signal = this.aborter.signal; // a warm-up ends with the player (4.1.7)
     // The images of the language being played (`i18n.images`): drawn in their sources' place everywhere.
     this.bank.swap = langImages(o.game, o.languages?.current) ?? {};
-    // The stacked images (next, #575): composed from the flags; a new one ready redraws the bag and the room.
+    // The stacked images (4.8.0, #575): composed from the flags; a new one ready redraws the bag and the room.
     this.stacks = new StackPainter(
       this.bank,
       () => this.game.stacks,
@@ -384,7 +384,7 @@ export class App {
     // A flag can switch a character's variant (a costume, a prop): redraw at once, not after the conversation (#316).
     this.engine.journal.subscribe((e) => {
       if (e.kind === 'flagChanged' && this.view.room) this.view.redraw();
-      // A stacked image (next, #575) can change with any flag: each is composed now (a portrait shown next finds it
+      // A stacked image (4.8.0, #575) can change with any flag: each is composed now (a portrait shown next finds it
       // ready), and the bag redrawn.
       if (e.kind === 'flagChanged' && this.game.stacks) {
         for (const id of Object.keys(this.game.stacks)) this.stacks.url(id);
