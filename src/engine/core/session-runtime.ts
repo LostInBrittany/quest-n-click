@@ -9,6 +9,7 @@ import type {
   GameDef,
   GameState,
   Id,
+  MinigameOutcome,
   MinigameResult,
   MinigameTranscript,
   Session,
@@ -228,9 +229,11 @@ export class SessionLog {
       const out =
         (await (io ? this.host.ui.minigame(id, params, { flags: io.flags }) : this.host.ui.minigame(id, params))) ??
         undefined;
-      r = typeof out === 'object' ? out.result : out;
-      t = typeof out === 'object' ? out.transcript : undefined;
-      if (io && r !== undefined) f = minigameWrites(io.writes, typeof out === 'object' ? out.flags : undefined);
+      // A bare result is an outcome with nothing else: one test of its shape, not one per field.
+      const got: Partial<MinigameOutcome> = typeof out === 'object' ? out : { result: out };
+      r = got.result;
+      t = got.transcript;
+      if (io && r !== undefined) f = minigameWrites(io.writes, got.flags);
     }
     this.host.world?.sync();
     if (o && r !== undefined) {
@@ -250,7 +253,8 @@ export class SessionLog {
         mgf.push(f!);
       }
     }
-    return { result: r, ...(f ? { flags: f } : {}) };
+    // `flags` is undefined without `io` or a result: the minigame command reads it as none.
+    return { result: r, flags: f };
   }
 
   /** A random draw, recorded. */
