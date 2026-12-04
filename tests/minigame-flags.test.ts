@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { Engine } from '@engine/core/engine';
 import { FakePresenter, MemoryStore } from '@engine/core/ports';
-import type { GameDef, Id, MinigameOutcome, Value } from '@engine/core/types';
+import type { GameDef, Id, MinigameOutcome, MinigameResult, Value } from '@engine/core/types';
 import { replay } from '@engine/tools/replay';
 import { validate } from '@engine/tools/validate';
 import { lintContent } from '@engine/tools/lint';
@@ -23,7 +23,7 @@ const AVATAR = {
 };
 
 /** A presenter whose minigame ends as told, and that keeps what it was given. */
-function presenter(out: MinigameOutcome | undefined) {
+function presenter(out: MinigameOutcome | MinigameResult | undefined) {
   const p = new FakePresenter();
   const seen: { id: Id; params: Record<string, unknown>; flags?: Record<Id, Value> }[] = [];
   p.minigame = async (id, params, io) => {
@@ -39,7 +39,7 @@ function game(): GameDef {
   return g;
 }
 
-async function play(out: MinigameOutcome | undefined, cmd: Record<string, unknown> = AVATAR) {
+async function play(out: MinigameOutcome | MinigameResult | undefined, cmd: Record<string, unknown> = AVATAR) {
   const { p, seen } = presenter(out);
   const g = game();
   const e = new Engine(g, miniLayouts, p, new MemoryStore());
@@ -79,6 +79,13 @@ describe('a minigame reads and writes the flags its command names (#577)', () =>
     expect(e.state.flags.avatar_glasses).toBeUndefined();
     const { e: e2 } = await play({ result: 'won', flags: { avatar_face: 3, avatar_glasses: false } });
     expect(e2.state.flags).toMatchObject({ avatar_face: 3, avatar_glasses: false });
+  });
+
+  it('a minigame that ends with its result alone sets no flag, and records an empty set beside it', async () => {
+    const { e } = await play('won');
+    expect(e.state.flags).toMatchObject({ avatar_face: '01', 'minigame.avatar': 'won' });
+    expect(e.state.flags.avatar_glasses).toBeUndefined();
+    expect(e.session!.log.at(-1)).toMatchObject({ mg: ['won'], mgf: [{}] });
   });
 
   it('records the values beside the result and feeds them back on a replay, without playing it', async () => {

@@ -243,10 +243,11 @@ export class SessionLog {
         mgt.push(t);
       }
       if (io) {
-        // Aligned with `mg` too: a minigame whose command writes no flags before this one is a null.
+        // Aligned with `mg` too: a minigame whose command writes no flags before this one is a null. With `io` and a
+        // result, `f` is always set above (fed back on a replay, taken from the outcome when played).
         const mgf = (o.entry.mgf ??= []);
         while (mgf.length < mg.length - 1) mgf.push(null);
-        mgf.push(f ?? {});
+        mgf.push(f!);
       }
     }
     return { result: r, ...(f ? { flags: f } : {}) };
