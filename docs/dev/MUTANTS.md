@@ -43,7 +43,7 @@ a step that refuses a shard missing, doubled, cancelled or of other inputs.
 | `bridge/src/backup/canonical.ts` (`[...xs].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));`) | `condition false`: `key(a) > key(b)` → `false` | equivalent | normalTenant's sort: V8's Array.prototype.sort (TimSort) reads a comparison only as `< 0`; this result is negative exactly when key(a) < key(b), as before, and answering 1 or 0 when key(a) >= key(b) sorts every list the same (byCodeUnit's own comparisons are pinned by tests/reality-store-backup-mutants.test.ts) |
 | `bridge/src/backup/canonical.ts` (`if (Array.isArray(v)) return `[${v.map((x) => (x === undefined ? 'null' : stableJson(x))).join(',')}]`;`) | `condition false`: `x === undefined` → `false` | equivalent | stableJson: an undefined array item given to stableJson itself is `JSON.stringify(undefined) ?? 'null'`, the same 'null' the condition wrote |
 | `bridge/src/backup/files.ts` (`if (!existsSync(f)) continue;`) | `condition false`: `!existsSync(f)` → `false` | equivalent | bridgeVersion: without the check, readFileSync of a missing package.json throws inside the try, whose catch goes on to the next candidate: the same as `continue` |
-| `bridge/src/backup/files.ts` (`if (got === buf.length) break;`) | `condition false`: `got === buf.length` → `false` | equivalent | readBounded: once got reaches buf.length (st.size + 1: the file grew) the next readSync asks for 0 bytes and returns 0, which breaks the loop just the same; `got !== st.size` then refuses the file either way |
+| `bridge/src/backup/files.ts` (`if (got === buf.length) break;`) | `condition false`: `got === buf.length` → `false` | equivalent | readBounded: once got reaches buf.length (size + 1: the file grew) the next readSync asks for 0 bytes and returns 0, which breaks the loop just the same; `got !== size` then refuses the file either way (size is the bigint `st.size` made a number since #564) |
 | `bridge/src/backup/restore.ts` (`if (o.force)`) | `condition true`: `o.force` → `true` | equivalent | restoreBackup: only the daily records' DELETE survives (the runs' and the quotas' are killed by tests/reality-store-backup-mutants.test.ts, a row another connection commits after the checks: refused and kept): without --force it is reached only when the checks found no daily key of the file, so `heldDaily` is empty and its loop sends no statement |
 | `bridge/src/bridge.ts` (`if (oldest === undefined) break;`) | `condition false`: `oldest === undefined` → `false` | unreachable, `tests/bridge.test.ts` | the eviction loop runs only while the map holds more than `limits.resignedCache` entries, so its first key always exists: since 4.3.0 the Bridge refuses to start on a limit that is not a non-negative integer (checkLimits in bridge/src/config.ts, pinned by tests/bridge.test.ts), so the map is never emptied under a limit below 0 and this guard is reached by no configuration the Bridge starts with |
 | `bridge/src/bridge.ts` (`if (this.timer) clearInterval(this.timer);`) | `condition true`: `this.timer` → `true` | equivalent | `close` of a Bridge started with `pollMs: 0` has no timer: `clearInterval(undefined)` does nothing (HTML and Node timers alike), so the guard changes nothing observable |
@@ -188,6 +188,7 @@ a test (and removed), or found wrong (corrected, or killed).
 | 4.5.0 | 132 | 127 | 20 (1 wrong, 19 sharpened) | 5 | 0 | 4.6.0 |
 | 4.6.0 | 131 | 131 | 4 (sharpened) | 0 | 1 (found beside them) | 4.7.0 |
 | 4.7.0 | 135 | 135 | 0 | 0 | 0 | 4.8.0 |
+| 4.8.0 | 135 | 135 | 1 (sharpened) | 0 | 0 | 4.9.0 |
 
 **4.5.0** (read against origin/main b3b54cdf, five read-only reviewers by set, each verdict checked again before acting
 on it; each kill checked by hand to fail with the mutant applied and pass without it):
@@ -240,6 +241,20 @@ entries #413 named (`world.ts`, `route-runtime.ts`).
   reread read it, and each entry's `context` line is still in its file.
 - Killed (0), wrong (0), sharpened (0): the 135 are kept, due again at 4.8.0.
 - `tests/mutants-json.test.ts` checks the entries at 4.7.0 and its pre-releases: none is due.
+
+**4.8.0** (read against release/4.8.0 c83c14e0, the changes since v4.7.0): the 135 of 4.7.0.
+
+- Of the 43 exempted files, 13 changed in their code since v4.7.0 (the Bridge's store, runs and backup, the badge and
+  email connectors, the Studio Server's gate, auth store and previews, `core/session-runtime.ts`). Every entry's
+  `context` line is still in its file. Seven sit within 20 lines of a change, each read against it: the eviction loop
+  of `bridge.ts` (`unlink` and `revoke` call the store's new `revokePlayer`, away from it), `claimNext`'s sort in
+  `runs-store.ts` (`purge` takes a tenant), `readBounded` in `backup/files.ts` (stats as bigints, #564), the badge
+  connector's `testing` and `resolve` (a valid badge counts for one player, #459), the email connector's
+  `links.get(sender)` (moved before the pairing; `link` is still only called `if (sender)`) and the IMAP client's
+  `LOGOUT` (UID EXPUNGE and the keyword, away from `logout`). Each why holds.
+- Sharpened (1): `readBounded`'s why names `size`, the bigint `st.size` made a number, where it named `st.size`.
+- Killed (0), wrong (0): the 135 are kept, due again at 4.9.0.
+- `tests/mutants-json.test.ts` checks the entries at 4.8.0 and its pre-releases: none is due.
 
 ## The core set (4.1.0, measured again 2026-10-06)
 

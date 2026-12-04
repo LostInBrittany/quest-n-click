@@ -28,13 +28,13 @@ Do not include provider keys or private game assets.
 
 Only the latest minor is supported: it gets every fix, security fixes included. An earlier minor gets none: upgrade
 to the latest ([Upgrade](install.upgrade.md)); a minor only adds. This holds from 4.7.0 (D59); the lines promised
-security fixes before it keep their dates. At 4.7.0, the same table as
+security fixes before it keep their dates. At 4.8.0, the same table as
 [Stability and support](start.stability.md#versions):
 
 | Line | Security fixes until |
 | --- | --- |
-| 4.7 | the next minor |
-| 4.6 | 4.7.0: upgrade to 4.7 |
+| 4.8 | the next minor |
+| 4.7 | 4.8.0: upgrade to 4.8 |
 | 4.5 | 4 February 2027 (promised at 4.6.0) |
 | 4.4 | 23 January 2027 |
 | 4.3 | 22 January 2027 |

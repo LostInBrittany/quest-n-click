@@ -1319,7 +1319,7 @@
       "state": "ready",
       "versions": { "appliesFrom": "4.1.0", "appliesUntil": "4.1.20" },
       "lifecycle": "deprecated",
-      "sources": ["CHANGELOG.md", "tools/migrate-tsconfig.ts", "tests/save-v3.test.ts"],
+      "sources": ["tools/migrate-tsconfig.ts", "tests/save-v3.test.ts"],
       "replaces": [
         "docs/en/UPGRADING.md#12-from-40-to-41-clarity",
         "docs/en/UPGRADING.md#13-from-410-to-411-reality-bridge",
@@ -1389,7 +1389,7 @@
       "state": "ready",
       "versions": { "appliesFrom": "3.1.0", "appliesUntil": "4.0.0" },
       "lifecycle": "archived",
-      "sources": ["CHANGELOG.md", "src/engine/boot.ts", "src/engine/core/stage.ts"],
+      "sources": ["src/engine/boot.ts", "src/engine/core/stage.ts"],
       "replaces": [
         "docs/en/UPGRADING.md#8-a-game-that-embeds-the-engine-a-copy-of-srcengine",
         "docs/en/UPGRADING.md#9-line-ids-32-translations-and-voices-that-survive-an-insertion",

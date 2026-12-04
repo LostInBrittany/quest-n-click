@@ -5290,10 +5290,10 @@
       ]
     },
     "contribute.security-policy#supported-versions": {
-      "enHash": "03695071bfcb459c43e23c7b6a52e4d02ac263ccdbe3326234f68046bbb44ea9",
-      "frHash": "4babd28da1c58b9c3fb161e6f227007efc7256a712e371f7b76300e321568320",
+      "enHash": "d6f95b822eaa710b030e823b8e961a02e67ebdb6d19cb1902b183df36b09ee5b",
+      "frHash": "2ee423a05568477078bb401488df986b703c8e44f2b2afd664f324e12b62d2e2",
       "reviewers": [
-        { "name": "Claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
     },
     "contribute.security-policy#trusted-code": {
@@ -12897,8 +12897,15 @@
       ]
     },
     "install.upgrade-notes-4-8#_lead": {
-      "enHash": "cb5fe72537744c36de4929f7963c9d95f31eb498dc94a8884d16a6ee3ef266e3",
-      "frHash": "b8355d960ac66a269e28a3633714c22dfbe66adda4fe46a77527a10dfb3a8317",
+      "enHash": "0a8ee82a713506433cf1ff352097fe43e277a89c792435b1d88a08f8b30cbb1a",
+      "frHash": "2ccbb5469972e3e6516979f0ef231b6f79eb8c204faf05df5d3629b6eb75d7b0",
+      "reviewers": [
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
+      ]
+    },
+    "install.upgrade-notes-4-8#from-4-7-4-to-4-8-0": {
+      "enHash": "0a947eb292b67402e33edf1f0afd03a8e1a84815217ed9fa180c3ee82d528dae",
+      "frHash": "12009205ffab9a388f6e917bd3957efd93d9322b591638b1f7d394f16a0eefa3",
       "reviewers": [
         { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
@@ -17991,10 +17998,10 @@
       ]
     },
     "start.stability#versions": {
-      "enHash": "126d854eb7789e3a659f207f1b286a5239d572c5a9d92304be14f444d5ed39b2",
-      "frHash": "de1434ef520a536cd95c0c584898cc4b15a880b544ebf1bb263c3ae852a243d3",
+      "enHash": "12db0a89bb5731fda26b0ddbe148c963d02d456da1cefd6d35ea63d75d6b3c75",
+      "frHash": "1ba3d65e42a0cd6a6b1293c525ac19a614e45f0c148e0d5c56f1bf85752b59e6",
       "reviewers": [
-        { "name": "Claude", "kind": "ai", "relation": "author", "date": "2026-11-05" }
+        { "name": "claude-opus-5-5", "kind": "ai", "relation": "author", "date": "2026-12-04" }
       ]
     },
     "start.stability#what-is-stable": {

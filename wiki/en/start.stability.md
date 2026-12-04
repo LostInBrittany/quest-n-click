@@ -86,12 +86,12 @@ Semantic versioning on the public API:
 **Support window.** Only the latest minor is supported: it gets every fix, security fixes included, and an earlier
 minor gets none. A minor only adds, so the way to a fix is to upgrade to the latest one ([Upgrade](install.upgrade.md)).
 This holds from 4.7.0 (D59); the lines promised security fixes before it keep their dates, and no line is added to
-them. At 4.7.0, the same table as the [security policy](contribute.security-policy.md#supported-versions):
+them. At 4.8.0, the same table as the [security policy](contribute.security-policy.md#supported-versions):
 
 | Line | Fixes | Until |
 | --- | --- | --- |
-| 4.7 | every fix | the next minor |
-| 4.6 | none: upgrade to 4.7 | 4.7.0 |
+| 4.8 | every fix | the next minor |
+| 4.7 | none: upgrade to 4.8 | 4.8.0 |
 | 4.5 | security fixes (promised at 4.6.0) | 4 February 2027 |
 | 4.4 | security fixes | 23 January 2027 |
 | 4.3 | security fixes | 22 January 2027 |

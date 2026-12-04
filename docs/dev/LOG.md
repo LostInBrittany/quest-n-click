@@ -9967,9 +9967,20 @@ and a skip, in the player); checked in Chrome at 844 x 390 on the demo with a te
 
 → next: Clever Onboarding applies it as a patch for the avatar and CFP minigames.
 
-## #390 · 2026-12-04 · Claude · release · 4.8.0 "Portraits": TODO(release)
+## #390 · 2026-12-04 · Claude · release · 4.8.0 "Portraits": the player's choices shown, on a crowded map, in a player-made avatar, in a minigame that works with the story
 
-- **The request**: TODO(release)
+- **The request**: Clever Onboarding's map of France, its avatar drawn from hand-drawn layers and its two builders
+  asked for four additions, made one after the other on 3 December (#569, #573, #575, #577). With the four merged and
+  the dependency group (#567) already on main, the maintainer asked for a release: four optional DSL fields and their
+  types, a minor under strict SemVer, named "Portraits" for the avatar that shows wherever an image does.
+- **Before `prepare`**: a new minor needs its upgrade-notes page on main first, so #579 added
+  `install.upgrade-notes-4-8` with its lead only. On #578, coverage failed twice: `session-runtime.ts` under its 98 %
+  of branches (a fallback that could not run, removed, and a minigame ending with its result alone, tested), then the
+  ratchet, the total branches at 73.07 % over a floor of 70, raised to 71.
+- **Mutation exemptions**: the 135 were all due at 4.8.0. Read again against the changes since v4.7.0: 13 of their 43
+  files changed, every `context` line is still in its file, the seven entries within 20 lines of a change hold; one
+  why sharpened (`readBounded`'s `size`, #564). Kept, due again at 4.9.0; `docs/dev/MUTANTS.md` records it.
+- **Support window**: 4.7 ends at 4.8.0 (D59); the tables of Stability and of the security policy, both languages.
 - **What ships**: the pull requests merged since v4.7.4, oldest first: #567 (Dependencies (#566): the minor-and-patch
   group, with the Studio Server's lock), #568 (Build(deps): Bump numpy from 2.5.4 to 2.5.5), #570 (Map: a choice bubble
   for the places that join one pin (#569)), #571 (Build(deps): Bump cross-spawn from 7.0.6 to 7.1.2), #572
@@ -9992,4 +10003,4 @@ and a skip, in the player); checked in Chrome at 844 x 390 on the demo with a te
 - **Signature**: the tag is signed with an SSH key `.github/allowed_signers` names (`npm run release -- 4.8.0` refuses
   any other).
 
-→ next: TODO(release)
+→ next: the release pull request's CI, then `npm run release -- 4.8.0` once its candidate is green.
