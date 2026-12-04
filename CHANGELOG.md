@@ -13,8 +13,8 @@ story. The upgrade notes say what a game has to do.
 
 - **The Studio Server runs on `openid-client@6.9.1` (4.8.0, refs #566)**: with `oauth4webapi@3.8.9` under it, its
   versioned lock updated with them. For contributors, `@biomejs/biome@2.6.9`, `vitest@5.1.2` and
-  `@vitest/coverage-v8@5.1.2`, `knip@6.48.0`, `fast-check@4.11.0`, `@axe-core/playwright@4.14.1` and
-  `@types/node@22.20.7`.
+  `@vitest/coverage-v8@5.1.2`, `knip@6.48.0`, `fast-check@4.11.0`, `@axe-core/playwright@4.14.1`,
+  `@types/node@22.20.7` and `ws@8.23.1` (under `happy-dom`: GHSA-37g9-w4hg-h9qr).
 
 - **A choice bubble for a crowded map pin (4.8.0, #569)**: `map.joined: 'bubble'` keeps a pin whose city has several
   open places (`joins`) the size of one face, instead of a row of faces that widens and covers the pins around it. The

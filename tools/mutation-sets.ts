@@ -148,6 +148,8 @@ export const TESTS: Record<MutationSet, string[]> = {
     // The routes' side of save.ts and session-runtime.ts (4.6.0, #403): only a game with routes reaches it.
     'tests/route-runtime.test.ts',
     'tests/routes-game.test.ts',
+    // A minigame's flags (4.8.0, #577): `begin` hands them to the presenter, records them and feeds them back.
+    'tests/minigame-flags.test.ts',
   ],
   reality: ['tests/reality-*.test.ts', 'tests/bridge*.test.ts'],
   // Short unit tests only: the load tools and the Postgres races are integration tests, never under each mutant.

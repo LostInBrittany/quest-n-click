@@ -10003,4 +10003,11 @@ and a skip, in the player); checked in Chrome at 844 x 390 on the demo with a te
 - **Signature**: the tag is signed with an SSH key `.github/allowed_signers` names (`npm run release -- 4.8.0` refuses
   any other).
 
-→ next: the release pull request's CI, then `npm run release -- 4.8.0` once its candidate is green.
+- **The first candidate** (run 47289498494) failed twice, for real. `npm audit --audit-level=high` refused `ws@8.22.0`
+  under `happy-dom` (GHSA-37g9-w4hg-h9qr, a dev dependency): the lock moves to `ws@8.23.1`. The core mutation set left 13
+  survivors in `SessionRuntime.minigame`, the code of #577: `tests/minigame-flags.test.ts` was not among the tests
+  that judge `session-runtime.ts`; named in `tools/mutation-sets.ts`, it kills 11. The last two were equivalent (a bare
+  result's `flags` read on a string, a `flags: undefined` the minigame command reads as none): the outcome is now read
+  through one shape and the return gives `flags` as it is, so neither mutant exists.
+
+→ next: the fix's pull request, then a new candidate on `main`, then `npm run release -- 4.8.0` once it is green.
