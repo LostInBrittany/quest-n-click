@@ -28,11 +28,25 @@ export interface MinigameCtx {
   random?: () => number;
   /** UI CSS font families (skin.fonts), for what doesn't go through CSS variables (canvas). */
   fonts?: { ui: string; pixel: string };
+  /**
+   * The current values of the flags its command `reads` and `writes` (next, #577), an unset one absent; a snapshot,
+   * never the state. Absent when the command names none.
+   */
+  flags?: Readonly<Record<string, string | number | boolean>>;
+}
+
+/**
+ * What `run(ctx)` may resolve with: the values of the flags its command `writes`, whether the player won or skipped.
+ * The engine sets the declared ones that hold a string, a finite number or a boolean, and nothing else. Since (next,
+ * #577). @extension
+ */
+export interface MinigameEnd {
+  flags?: Record<string, unknown>;
 }
 
 /** A minigame: `run(ctx)` until it is won or skipped, and what the validator reads of its params. @extension */
 export interface Minigame {
-  run(ctx: MinigameCtx): Promise<void>;
+  run(ctx: MinigameCtx): Promise<void | MinigameEnd>;
   /** Required params: the validator flags a `{ minigame }` that doesn't provide them. */
   required?: string[];
   /** Dot paths of player-visible strings in params. `*` visits every array item or object value. */

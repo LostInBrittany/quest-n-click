@@ -148,6 +148,7 @@
   "MINIGAME_CSS",
   "Minigame",
   "MinigameCtx",
+  "MinigameEnd",
   "minigames"
  ],
  "player": [

@@ -12,9 +12,11 @@ import type {
   MinigameResult,
   MinigameTranscript,
   Session,
+  Value,
   SessionEntry,
 } from './types';
 import type { Presenter } from './ports';
+import { minigameWrites } from './minigame-io';
 import { SESSION_MAX } from './engine-shared';
 import { derive, newSeed, type Prng } from './prng';
 import { type ClockHost, EngineRunClock } from './run-clock';
@@ -191,17 +193,25 @@ export class SessionLog {
 
   /**
    * A minigame's result, recorded when it says one (4.1.16) and fed back when replaying: a replay never plays it again.
-   * A minigame that says nothing records nothing (the sessions of 4.1.15 replay as they were).
+   * A minigame that says nothing records nothing (the sessions of 4.1.15 replay as they were). With `io` (next, #577:
+   * its command reads or writes flags), it is given their values and the flags of `writes` it ends with are kept,
+   * recorded beside its result and fed back on a replay, kept to `writes` the same way.
    */
-  async minigame(id: Id, params: Record<string, unknown>): Promise<MinigameResult | undefined> {
+  async minigame(
+    id: Id,
+    params: Record<string, unknown>,
+    io?: { flags: Record<Id, Value>; writes: readonly Id[] },
+  ): Promise<{ result?: MinigameResult; flags?: Record<Id, Value> }> {
     const o = this.cur;
     const k = o?.gi ?? 0;
     const fed = o?.src?.mg?.[k];
     let r: MinigameResult | undefined;
     let t: MinigameTranscript | undefined;
+    let f: Record<Id, Value> | undefined;
     if (fed !== undefined) {
       o!.gi++;
       r = fed;
+      if (io) f = minigameWrites(io.writes, o!.src!.mgf?.[k]);
       // 4.1.17: a recorded transcript is computed again here; a result it does not give stops the replay.
       const fedT = o!.src!.mgt?.[k];
       if (fedT !== undefined && fedT !== null) {
@@ -215,9 +225,12 @@ export class SessionLog {
         t = fedT;
       }
     } else {
-      const out = (await this.host.ui.minigame(id, params)) ?? undefined;
+      const out =
+        (await (io ? this.host.ui.minigame(id, params, { flags: io.flags }) : this.host.ui.minigame(id, params))) ??
+        undefined;
       r = typeof out === 'object' ? out.result : out;
       t = typeof out === 'object' ? out.transcript : undefined;
+      if (io && r !== undefined) f = minigameWrites(io.writes, typeof out === 'object' ? out.flags : undefined);
     }
     this.host.world?.sync();
     if (o && r !== undefined) {
@@ -229,8 +242,15 @@ export class SessionLog {
         while (mgt.length < mg.length - 1) mgt.push(null);
         mgt.push(t);
       }
+      if (io) {
+        // Aligned with `mg` too: a minigame whose command writes no flags before this one is a null. With `io` and a
+        // result, `f` is always set above (fed back on a replay, taken from the outcome when played).
+        const mgf = (o.entry.mgf ??= []);
+        while (mgf.length < mg.length - 1) mgf.push(null);
+        mgf.push(f!);
+      }
     }
-    return r;
+    return { result: r, ...(f ? { flags: f } : {}) };
   }
 
   /** A random draw, recorded. */

@@ -266,7 +266,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 | `MapDef` | `interface { regions, start, places, music, vehicles, pins, … 2 more }` | public | The travel map: its regions, its places and the region shown first. |
 | `MapRegion` | `interface { name, image, parent, frame }` | public | A region of the travel map: its image, its parent region and its frame on it. |
 | `Migration` | `interface { from, renameFlag, renameItem, renameRoom, renameProp, renameActor, … 12 more }` | public | One step of save migration: from version `from` to `from + 1`. Keys are old ids, values new ones. |
-| `MinigameOutcome` | `interface { result, transcript }` | public | A minigame's result and, when it can prove it, its transcript (4.1.17). |
+| `MinigameOutcome` | `interface { result, transcript, flags }` | public | A minigame's result and, when it can prove it, its transcript (4.1.17). |
 | `MinigameResult` | `type MinigameResult = 'won' \| 'passed' \| 'skipped' \| 'failed' \| 'disabled'` | public | How a minigame that says so ended (4.1.16): won, let through (`passed`, a parody's mercy), skipped, lost (`failed`, the story goes on with i |
 | `MinigameTranscript` | `type MinigameTranscript = CodeWheelTranscript` | public | A minigame's transcript (4.1.17: the code wheel's only). |
 | `MouthSet` | `interface { closed, open, blink, smile }` | public | Mouth images for a pose: the body doesn't move while speaking, only the mouth changes. `closed` replaces the idle pose's image (t1), `open`  |
@@ -372,7 +372,8 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 |---|---|---|---|
 | `Minigame` | `interface { run, required, textParams, bindings }` | extension | A minigame: `run(ctx)` until it is won or skipped, and what the validator reads of its params. |
 | `MINIGAME_CSS` | `string` | public | The shared styles of the minigames, injected once by the host. |
-| `MinigameCtx` | `interface { root, u, img, size, sfx, instruct, … 5 more }` | extension | What the host hands a minigame: its zone, the unit scale, images and sounds, parameters, labels and an abort signal. |
+| `MinigameCtx` | `interface { root, u, img, size, sfx, instruct, … 6 more }` | extension | What the host hands a minigame: its zone, the unit scale, images and sounds, parameters, labels and an abort signal. |
+| `MinigameEnd` | `interface { flags }` | extension | What `run(ctx)` may resolve with: the values of the flags its command `writes`, whether the player won or skipped. The engine sets the decla |
 | `minigames` | `Record<string, Minigame>` | public | Minigames provided by the engine. A game can add others with the same interface. What tools read (`required`, `textParams`, `bindings`) is h |
 
 <a name="testing-reference"></a>

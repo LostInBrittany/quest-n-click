@@ -1,5 +1,5 @@
 // Inputs and sessions: what a player did, replayable. (core/types.ts re-exports every name; 4.1.0 "Clarity".)
-import type { Cmd, Id, VerbId } from './content';
+import type { Cmd, Id, Value, VerbId } from './content';
 import type { GameState } from './state';
 import type { WorldVariant } from '../remix/compile';
 
@@ -43,6 +43,8 @@ export type MinigameTranscript = CodeWheelTranscript;
 export interface MinigameOutcome {
   result: MinigameResult;
   transcript?: MinigameTranscript;
+  /** The values it ends with for the flags its command `writes` (next, #577); the engine keeps the declared ones. */
+  flags?: Record<Id, Value>;
 }
 
 /**
@@ -76,6 +78,11 @@ export type SessionEntry = (
    * its transcript does not give stops the replay. Absent from 4.1.16 sessions, which replay as they were.
    */
   mgt?: (MinigameTranscript | null)[];
+  /**
+   * The flags they set (next, #577), aligned with `mg` (null for a minigame whose command writes none): fed back on a
+   * replay and kept to the command's `writes` again. Absent when no command of the entry writes flags.
+   */
+  mgf?: (Record<Id, Value> | null)[];
   /** `skip()` was called after that many commands. */
   skipAt?: number;
   ran?: string[];

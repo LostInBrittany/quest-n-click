@@ -77,6 +77,9 @@ Exemple :
   rapporte comme `flagChanged`, et une session l’enregistre pour qu’une rediffusion le rejoue. Aucune commande ne peut
   poser un drapeau `minigame.*` (le validateur le refuse). Le solveur n’en enregistre aucun : il n’explore pas les
   branches accrochées à ce drapeau.
+- **Drapeaux en entrée et en sortie** (next, #577). Les `reads` et `writes` d’une commande donnent à un mini-jeu les valeurs
+  de drapeaux de l’histoire et le laissent poser ceux qu’il écrit en se terminant : voir
+  [Un mini-jeu sur mesure](create.custom-minigame.md#flags). Les mini-jeux intégrés n’en prennent aucun.
 
 <a name="choosing"></a>
 

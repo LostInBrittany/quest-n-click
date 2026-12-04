@@ -383,6 +383,8 @@ export function monotonicThings(game: GameDef): { flags: string[]; items: string
         const [k, v] = Array.isArray(c.set) ? c.set : [c.set, true];
         (v === false ? flagsDown : flagsSet).add(k);
       } else if ('unset' in c) flagsDown.add(c.unset);
+      // Next (#577): a minigame may write any value in the flags it names: never monotonic.
+      else if ('minigame' in c) for (const f of c.writes ?? []) flagsDown.add(f);
       else if ('inc' in c) ((c.by ?? 1) < 0 ? flagsDown : flagsSet).add(c.inc);
       else if ('gain' in c) itemsGained.add(c.gain);
       else if ('lose' in c) itemsLost.add(c.lose);

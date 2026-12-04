@@ -31,7 +31,8 @@ function reachable(game: GameDef, commands: Record<string, { effects?: unknown[]
       if (typeof c === 'string') return;
       if ('set' in c) flags.add(Array.isArray(c.set) ? c.set[0] : c.set);
       // 4.1.16: a minigame writes its result in its reserved flag.
-      if ('minigame' in c) flags.add(`minigame.${c.minigame}`);
+      // Next (#577): and the flags its command writes.
+      if ('minigame' in c) for (const f of [`minigame.${c.minigame}`, ...(c.writes ?? [])]) flags.add(f);
       else if ('inc' in c) flags.add(c.inc);
       else if ('gain' in c) items.add(c.gain);
       else if ('prop' in c && Array.isArray(c.prop))

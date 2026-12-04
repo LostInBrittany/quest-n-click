@@ -5369,6 +5369,7 @@
         "Migration",
         "Minigame",
         "MinigameCtx",
+        "MinigameEnd",
         "MinigameOutcome",
         "MinigameResult",
         "MinigameTranscript",

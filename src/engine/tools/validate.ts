@@ -14,6 +14,7 @@ import { seenTracker } from './validate/seen';
 import { checkpointChecks } from './validate/checkpoints';
 import { langImageChecks } from './validate/lang-images';
 import { imageCheck, stackChecks } from './validate/stacks';
+import { minigameChecks } from './validate/minigame-flags';
 import { type VoiceCheckOptions, voiceValueChecks } from './validate/voices';
 import { listId, listText } from '../core/list-lines';
 import { condFlags } from '../core/cond';
@@ -520,8 +521,7 @@ export function validate(gameIn: GameDef, layouts: Record<string, Layout>, opts:
       return;
     }
     if ('minigame' in c) {
-      if (opts.minigameIds && !opts.minigameIds.includes(c.minigame))
-        err(where, `unknown minigame: "${c.minigame}" (known: ${opts.minigameIds.join(', ')})`);
+      minigameChecks(c, where, { err, known: opts.minigameIds, flagsRead, setF }); // next, #577: reads, writes
       minigameParams(c.minigame, c.params, where);
       return;
     }

@@ -188,7 +188,17 @@ export const CMD_SPECS: Record<CmdKey, CmdSpec> = {
     // 4.6.0: the choice full screen over its own backdrop (ChoiceScreen), the options with an image standing on it.
     extra: { screen: opt({ k: 'object', fields: { decor: id('image'), title: opt({ k: 'text' }) } }) },
   },
-  minigame: { label: 'Minigame', value: id('minigame'), extra: { params: opt({ k: 'json' }), then: opt(cmds) } },
+  // Next (#577): the flags the minigame is given (reads) and those it may set (writes).
+  minigame: {
+    label: 'Minigame',
+    value: id('minigame'),
+    extra: {
+      params: opt({ k: 'json' }),
+      reads: opt({ k: 'list', of: id('flag'), label: 'flag' }),
+      writes: opt({ k: 'list', of: id('flag'), label: 'flag' }),
+      then: opt(cmds),
+    },
+  },
   phone: { label: 'Phone call', value: id('char'), extra: { do: cmds } },
   guide: {
     label: 'Guided step',
