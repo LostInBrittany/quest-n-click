@@ -15,7 +15,7 @@ import { appendFileSync, readFileSync } from 'node:fs';
 export const GATES = [
   'auditDeps',
   'coverage',
-  'node24',
+  'node26',
   'e2e',
   'reference',
   'reality',
@@ -40,7 +40,7 @@ export type CiPlan = Record<Gate, boolean> & { all: boolean; docs: boolean; docs
 export const JOB_OF: Record<Gate, string> = {
   auditDeps: 'check (the `audit:deps` step)',
   coverage: 'coverage',
-  node24: 'node-24',
+  node26: 'node-26',
   e2e: 'e2e (the six rows)',
   reference: 'reference (chromium, webkit), reference-fr, heroes, routes (chromium, webkit)',
   reality: 'reality-xcheck, connectors, reality (chromium, webkit)',
@@ -59,8 +59,8 @@ interface Rule {
   why: string;
 }
 
-// What a unit test or a build of the sample game cannot see: Node 24, Windows. Every code path asks for both.
-const UNIT = ['node24', 'windows'] as const;
+// What a unit test or a build of the sample game cannot see: Node 26, Windows. Every code path asks for both.
+const UNIT = ['node26', 'windows'] as const;
 // The unit suite under coverage and its ratchet (4.5.4, #302): product code and the tests (4.7.3, #520: a test can lift
 // a file above its floor, and the strict ratchet must say so on the pull request, not on main); a change to the docs,
 // a workflow or the repository's own tools alone runs the same suite without coverage, and `main` runs it with `--all`.
@@ -147,9 +147,9 @@ export const RULES: readonly Rule[] = [
   // The reference gate also opens the heroes job (games/heroes, 4.4.0; its own job since #265), which reads the sample
   // game's cast, verbs and ui.
   { re: /^games\/demo\//, gates: [...COVERAGE, 'e2e', 'reference', ...UNIT], why: 'the sample game' },
-  { re: /^games\/reference\//, gates: [...COVERAGE, 'reference', 'node24'], why: 'the reference chapter' },
-  { re: /^games\/heroes\//, gates: [...COVERAGE, 'reference', 'node24'], why: 'the hero choice example (its own job)' },
-  { re: /^games\/routes\//, gates: [...COVERAGE, 'reference', 'node24'], why: 'the routes example (its own job)' },
+  { re: /^games\/reference\//, gates: [...COVERAGE, 'reference', 'node26'], why: 'the reference chapter' },
+  { re: /^games\/heroes\//, gates: [...COVERAGE, 'reference', 'node26'], why: 'the hero choice example (its own job)' },
+  { re: /^games\/routes\//, gates: [...COVERAGE, 'reference', 'node26'], why: 'the routes example (its own job)' },
   // The Bridge's qualification profile (4.1.18): brought up by its own workflow (qualify.yml) and the candidate's
   // `deployment-smoke`; here its static test only.
   {
@@ -212,14 +212,14 @@ export const RULES: readonly Rule[] = [
     gates: ['windows'],
     why: "the wiki's own tools",
   },
-  // Tools that ship nothing and build nothing: the unit suite checks them; Windows and Node 24 on `main` (4.5.4, #302).
+  // Tools that ship nothing and build nothing: the unit suite checks them; Windows and Node 26 on `main` (4.5.4, #302).
   // The schedule guard (4.5.6, #372) is the nightly's and the prove's; the nightly's report (4.5.6, #379) the nightly's.
   {
     re: /^(tools\/(mutate|mutation-sets|coverage-ratchet|quality-baseline|api-doc|audit-corpus|bench|changes|schedule-guard|nightly-report)\.ts$|tools\/release\/|scripts\/(release-notes\.(mjs|d\.mts)|check-links\.mjs|docs-screenshots\.mjs)$)/,
     gates: [],
     why: 'a repository tool',
   },
-  { re: /^tools\/audio(\/|\.py$)/, gates: [...COVERAGE, 'e2e', 'reference', 'node24'], why: 'the audio pipeline' },
+  { re: /^tools\/audio(\/|\.py$)/, gates: [...COVERAGE, 'e2e', 'reference', 'node26'], why: 'the audio pipeline' },
   {
     re: /^studio-server\//,
     gates: [...AUTHORING, 'studioHosted'],

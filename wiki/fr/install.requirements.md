@@ -36,8 +36,10 @@ en SQLite, via `node:sqlite`, qui demande **Node 22.13 ou plus récent**. Un Rea
 
 ### Vérifié par
 
-La CI fait tourner Node 22 et 24 sous Ubuntu, et installe les archives de la release sous Ubuntu, macOS et Windows avec
-Node 22 (et sous Ubuntu avec Node 24), dans le job `external-consumer` du candidat.
+La CI fait tourner Node 22 et 26 sous Ubuntu, et installe les archives de la release sous Ubuntu, macOS et Windows avec
+Node 22 (et sous Ubuntu avec Node 24 et 26), dans le job `external-consumer` du candidat. Node 22 reste le plancher
+jusqu'à sa fin de vie (avril 2027) ; Node 26 est la LTS actuelle, celle qu'une nouvelle installation depuis nodejs.org
+apporte.
 
 > [!LIMIT id=doctor-node-major]
 > `doctor` vérifie seulement que la version majeure de Node vaut 22 ou plus : il laisse passer Node 22.0 à 22.11, que le

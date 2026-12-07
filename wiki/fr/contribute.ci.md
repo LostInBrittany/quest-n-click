@@ -101,7 +101,7 @@ comme sauté (`skipped`) quand elle est fausse (#529).
 | Job | Barrière | Lance |
 |---|---|---|
 | `unit` (quatre fragments), `coverage` | `coverage` | les fragments sous couverture, fusionnés, puis le cliquet (épargné : les mêmes fragments sans couverture) |
-| `node-24` | `node24` | la suite unitaire sous Node 24 |
+| `node-26` | `node26` | la suite unitaire sous Node 26 |
 | `windows` | `windows` | le docteur, les vérifications de types, la suite unitaire sans les fichiers qui supposent POSIX, `build:game`, le serveur de production qui répond |
 | `e2e` (six lignes) | `e2e` | le build de production joué au toucher : Chromium complet, WebKit générique, Chromium et WebKit au clavier, Chromium en français, Chromium avec le peintre Canvas ; avec des étapes de poids, musique, visuel, performance, Studio, accessibilité et PWA sur certaines lignes |
 | `pwa-firefox` | `pwaFirefox` | le scénario PWA sous Firefox (installation, mise à jour, mise à jour interrompue, réinstallation, hors ligne) |
@@ -172,7 +172,7 @@ npm run ci:plan -- --files=src/engine/dom/room.ts,games/demo/rooms/garden.ts
 ```
 
 Il affiche, sur la sortie d'erreur, une ligne par fichier changé avec la règle qui l'a pris et les barrières qu'il
-ouvre, puis le plan ; sur la sortie standard, une ligne de JSON (`{"auditDeps":…,"node24":…,…,"all":…,"docs":…,"docsPages":[…]}`),
+ouvre, puis le plan ; sur la sortie standard, une ligne de JSON (`{"auditDeps":…,"node26":…,…,"all":…,"docs":…,"docsPages":[…]}`),
 que le job `plan` écrit dans sa sortie. La première règle qui correspond à un chemin l'emporte, et un changement lance
 l'union de ce que demandent ses fichiers :
 
@@ -180,23 +180,23 @@ l'union de ce que demandent ses fichiers :
 |---|---|
 | `.github/workflows/ci.yml`, `tools/ci-plan.ts`, `package.json`, le fichier de verrouillage, une configuration partagée (`tsconfig*.json`, `vite.config.ts`, `vitest*.ts`, `biome.json`, `knip.json`, `requirements.txt`, `.nvmrc`, `.gitattributes`), la coquille de l'app, `tools/vite/` | tout |
 | `docs/`, `changes/`, `wiki/`, tout `.md`, `LICENSE*`, `.claude/`, `.cursor/`, `clevercloud/`, un autre fichier de `.github/` | le palier rapide seulement (`check`, et la suite unitaire sans couverture) |
-| l'exécution Reality | `coverage`, `reality`, `e2e`, `node24`, `windows` |
-| les peintres, le directeur musical | `coverage`, `e2e`, `reference`, `node24`, `windows` |
-| la PWA et le stockage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `coverage`, `e2e`, `pwaFirefox`, `upgrade`, `node24`, `windows` |
+| l'exécution Reality | `coverage`, `reality`, `e2e`, `node26`, `windows` |
+| les peintres, le directeur musical | `coverage`, `e2e`, `reference`, `node26`, `windows` |
+| la PWA et le stockage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `coverage`, `e2e`, `pwaFirefox`, `upgrade`, `node26`, `windows` |
 | tout autre fichier de `src/engine/` (le cœur) | tout |
-| `src/studio/` | `coverage`, `e2e`, `studioHosted`, `node24`, `windows` |
-| `bridge/` | `coverage`, `reality`, `freshInstall`, `node24`, `windows` (et `studioHosted` pour sa couche SQL) |
-| `connectors/`, `games/signals/`, les scripts et outils de Reality, `scripts/connector-archive-e2e.mjs`, `scripts/npm-install.mjs` | `coverage`, `reality`, `node24`, `windows` |
-| `games/demo/` | `coverage`, `e2e`, `reference`, `node24`, `windows` |
-| `games/reference/`, `games/heroes/` | `coverage`, `reference`, `node24` |
-| `games/_template/`, `cli/`, `scripts/{fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
+| `src/studio/` | `coverage`, `e2e`, `studioHosted`, `node26`, `windows` |
+| `bridge/` | `coverage`, `reality`, `freshInstall`, `node26`, `windows` (et `studioHosted` pour sa couche SQL) |
+| `connectors/`, `games/signals/`, les scripts et outils de Reality, `scripts/connector-archive-e2e.mjs`, `scripts/npm-install.mjs` | `coverage`, `reality`, `node26`, `windows` |
+| `games/demo/` | `coverage`, `e2e`, `reference`, `node26`, `windows` |
+| `games/reference/`, `games/heroes/` | `coverage`, `reference`, `node26` |
+| `games/_template/`, `cli/`, `scripts/{fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node26`, `windows` |
 | `scripts/pack.mjs`, `scripts/lib/archive-harness.mjs` | les mêmes, et `reality` (4.7.3, #471 : le job des connecteurs emballe les archives et les joue ; le harnais ouvre aussi `reference`, comme la règle de création qui le prenait jusque-là) |
 | `studio-server/` | les barrières de création et `studioHosted` |
 | `tools/wiki.ts` et `tools/wiki/` (sauf `docs`, `docs-load`, `glossary`, `manifest`, `page` et `site`, que le Studio et le serveur MCP lisent), et les tests du wiki `tests/wiki-*.test.ts` | `windows` (4.5.6, #367 : ils lisent des pages, des chemins et des fins de ligne qu'une copie Windows donne autrement ; les tests de #363 n'échouaient que là, vus d'abord sur une pull request de release), et `coverage` pour les tests (4.7.3, #520) |
 | `tools/release/`, les outils du dépôt (`tools/mutate.ts`, `tools/changes.ts`, `tools/quality-baseline.ts`…, `scripts/release-notes.mjs`) | le palier rapide seulement (4.5.4) |
 | `scripts/ci-playwright-deps.sh` (les paquets système de Playwright sur le runner, 4.5.5, #353) | `studioHosted` |
 | `tools/studio/diff-rooms.ts` (les lieux que dessine le diff sémantique, dont se servent les captures du Studio hébergé) | les barrières de création et `studioHosted` (4.5.5, #349 : la règle ci-dessous le prenait d'abord jusque-là) |
-| les autres `tools/` et `scripts/` | les barrières de création (`coverage`, `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
+| les autres `tools/` et `scripts/` | les barrières de création (`coverage`, `node26`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
 | les tests du Studio hébergé et ses fichiers de CI (`tests/studio-{server,worker,collab,keycloak,client,diff-captures}.test.ts`, `ops/studio/{ci,keycloak}/`) | `studioHosted`, et `coverage` pour les tests (4.7.3, #520) |
 | les autres `tests/` | `coverage` (4.7.3, #520 : un test peut porter un fichier au-dessus de son plancher, et le cliquet strict demande à la pull request, non à `main`, de le relever) |
 | un chemin qu'aucune règle ne connaît | tout |
@@ -250,7 +250,7 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
    | `check` | l'étape qui échoue : `npm run quality`, `npm run docs:truth`, `npm run build:game`, `npm run quality:baseline -- --check --dist` (après `npm run build:web`), `npm run prove:game`, `npm run changes -- --check` |
    | `unit (<i>)` | `npm run test:unit -- --shard=<i>/4` (les mêmes fichiers que le job : le partage est le même sur toute machine) |
    | `coverage` | `npm run test:coverage` (un test, ou un seuil de `tests/coverage-floors.json` non atteint) |
-   | `node-24` | `npm run test:node` sous Node 24 |
+   | `node-26` | `npm run test:node` sous Node 26 |
    | `e2e`, `reference`, `second-game` | `npm run build:game`, `npm run preview -- --port 5173 &`, puis la commande de la ligne `npm run e2e -- http://127.0.0.1:5173/ --game demo --prod …` (`E2E_BROWSER=webkit` pour une ligne WebKit) |
    | `fresh-install`, `external-consumer`, `upgrade` | `npm run fresh-install`, `npm run external-consumer`, `npm run upgrade-check -- --from=previous` |
    | `mutation / mutation (<ensemble>-<i>of<n>)` | `npm run test:mutation:core -- --set=<ensemble>` ([Tests de mutation](contribute.mutation-testing.md)) |

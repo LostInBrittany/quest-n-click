@@ -391,14 +391,14 @@
         "fr": ["Node", "Windows", "Python"]
       },
       "environments": [
-        { "en": "Node 22 and 24 on Ubuntu", "fr": "Node 22 et 24 sous Ubuntu" },
+        { "en": "Node 22 and 26 on Ubuntu", "fr": "Node 22 et 26 sous Ubuntu" },
         {
           "en": "Windows (windows-latest): the unit suite but six POSIX files",
           "fr": "Windows (windows-latest) : la suite unitaire moins six fichiers POSIX"
         }
       ],
       "checks": {
-        "gates": ["node24", "windows", "secondGame", "freshInstall", "upgrade", "reference"],
+        "gates": ["node26", "windows", "secondGame", "freshInstall", "upgrade", "reference"],
         "jobs": ["check", "coverage", "second-game", "upgrade"],
         "tests": [
           "tests/validate-stage.test.ts",
@@ -421,10 +421,10 @@
         "fr": ["Node"]
       },
       "environments": [
-        { "en": "Node 22 and 24 on Ubuntu", "fr": "Node 22 et 24 sous Ubuntu" }
+        { "en": "Node 22 and 26 on Ubuntu", "fr": "Node 22 et 26 sous Ubuntu" }
       ],
       "checks": {
-        "gates": ["node24", "freshInstall"],
+        "gates": ["node26", "freshInstall"],
         "jobs": ["check", "external-consumer"],
         "tests": ["tests/api-surface.test.ts", "tests/api-doc.test.ts"]
       },
@@ -643,8 +643,8 @@
       },
       "environments": [
         {
-          "en": "Installed outside the repository on Ubuntu (Node 22 and 24), macOS and Windows",
-          "fr": "Installées hors du dépôt sous Ubuntu (Node 22 et 24), macOS et Windows"
+          "en": "Installed outside the repository on Ubuntu (Node 22, 24 and 26), macOS and Windows",
+          "fr": "Installées hors du dépôt sous Ubuntu (Node 22, 24 et 26), macOS et Windows"
         }
       ],
       "checks": {

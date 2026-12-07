@@ -27,51 +27,51 @@ describe('the plan of a change', () => {
       ['tools/wiki/archive.ts', 'tools/wiki/pages.ts', 'tools/wiki/publication.ts', 'tools/wiki/transition.ts'],
       gates('windows'),
     ],
-    ['the Bridge', ['bridge/src/store.ts'], gates('coverage', 'reality', 'freshInstall', 'node24', 'windows')],
-    ['the signals game', ['games/signals/index.ts'], gates('coverage', 'reality', 'node24', 'windows')],
+    ['the Bridge', ['bridge/src/store.ts'], gates('coverage', 'reality', 'freshInstall', 'node26', 'windows')],
+    ['the signals game', ['games/signals/index.ts'], gates('coverage', 'reality', 'node26', 'windows')],
     // The connectors job plays the archives end to end (4.7.3, #471): #459 and #460 changed the email connector and the
     // Bridge, and the script failed first in 4.7.2's candidate; its fix (#466) touched the script alone, which fell to
     // the authoring rule and ran no connectors job.
-    ['the email connector', ['connectors/src/email/imap.ts'], gates('coverage', 'reality', 'node24', 'windows')],
-    ['the Bridge itself', ['bridge/src/bridge.ts'], gates('coverage', 'reality', 'freshInstall', 'node24', 'windows')],
+    ['the email connector', ['connectors/src/email/imap.ts'], gates('coverage', 'reality', 'node26', 'windows')],
+    ['the Bridge itself', ['bridge/src/bridge.ts'], gates('coverage', 'reality', 'freshInstall', 'node26', 'windows')],
     [
       'the archive e2e and its install helper',
       ['scripts/connector-archive-e2e.mjs', 'scripts/npm-install.mjs'],
-      gates('coverage', 'reality', 'node24', 'windows'),
+      gates('coverage', 'reality', 'node26', 'windows'),
     ],
     [
       "the archives' harness",
       ['scripts/lib/archive-harness.mjs'],
-      gates('coverage', 'freshInstall', 'node24', 'reality', 'reference', 'secondGame', 'upgrade', 'windows'),
+      gates('coverage', 'freshInstall', 'node26', 'reality', 'reference', 'secondGame', 'upgrade', 'windows'),
     ],
     [
       'the packer',
       ['scripts/pack.mjs'],
-      gates('coverage', 'freshInstall', 'node24', 'reality', 'secondGame', 'upgrade', 'windows'),
+      gates('coverage', 'freshInstall', 'node26', 'reality', 'secondGame', 'upgrade', 'windows'),
     ],
     ['the engine core', ['src/engine/core/engine.ts'], EVERYTHING],
     ['a save module', ['src/engine/core/save.ts'], EVERYTHING],
-    ['a painter', ['src/engine/dom/render-canvas.ts'], gates('coverage', 'e2e', 'reference', 'node24', 'windows')],
-    ['the music', ['src/engine/dom/director.ts'], gates('coverage', 'e2e', 'reference', 'node24', 'windows')],
+    ['a painter', ['src/engine/dom/render-canvas.ts'], gates('coverage', 'e2e', 'reference', 'node26', 'windows')],
+    ['the music', ['src/engine/dom/director.ts'], gates('coverage', 'e2e', 'reference', 'node26', 'windows')],
     [
       'the worker update',
       ['src/engine/dom/update.ts'],
-      gates('coverage', 'e2e', 'pwaFirefox', 'upgrade', 'node24', 'windows'),
+      gates('coverage', 'e2e', 'pwaFirefox', 'upgrade', 'node26', 'windows'),
     ],
-    ['the Studio', ['src/studio/main.ts'], gates('coverage', 'e2e', 'node24', 'studioHosted', 'windows')],
+    ['the Studio', ['src/studio/main.ts'], gates('coverage', 'e2e', 'node26', 'studioHosted', 'windows')],
     ['the hosted Studio in a browser', ['scripts/e2e-studio-hosted.ts'], gates('studioHosted')],
     // The rooms the semantic diff draws: the authoring pipeline's, and the hosted Studio's captures (studio-hosted runs
     // tests/studio-diff-captures.test.ts). The generic tools rule took it first until 4.5.5 (#349).
     [
       "the semantic diff's rooms",
       ['tools/studio/diff-rooms.ts'],
-      gates('coverage', 'freshInstall', 'node24', 'reference', 'secondGame', 'studioHosted', 'upgrade', 'windows'),
+      gates('coverage', 'freshInstall', 'node26', 'reference', 'secondGame', 'studioHosted', 'upgrade', 'windows'),
     ],
     ["the runner's Playwright packages (#353)", ['scripts/ci-playwright-deps.sh'], gates('studioHosted')],
     [
       'the Studio Server',
       ['studio-server/migrations/0005.up.sql'],
-      gates('coverage', 'secondGame', 'freshInstall', 'upgrade', 'reference', 'node24', 'windows', 'studioHosted'),
+      gates('coverage', 'secondGame', 'freshInstall', 'upgrade', 'reference', 'node26', 'windows', 'studioHosted'),
     ],
     ['its hosted tests', ['tests/studio-server.test.ts'], gates('coverage', 'studioHosted')],
     ['its CI S3 identity', ['ops/studio/ci/seaweedfs-s3.json'], gates('studioHosted')],
@@ -79,18 +79,18 @@ describe('the plan of a change', () => {
     [
       "the journal's SQL layer",
       ['bridge/src/migrations.ts'],
-      gates('coverage', 'reality', 'freshInstall', 'node24', 'windows', 'studioHosted'),
+      gates('coverage', 'reality', 'freshInstall', 'node26', 'windows', 'studioHosted'),
     ],
-    ['the sample game', ['games/demo/rooms/x.ts'], gates('coverage', 'e2e', 'reference', 'node24', 'windows')],
-    ['the reference chapter', ['games/reference/index.ts'], gates('coverage', 'reference', 'node24')],
-    ['the hero choice example', ['games/heroes/e2e.mjs'], gates('coverage', 'reference', 'node24')],
-    ['the routes example', ['games/routes/e2e.mjs'], gates('coverage', 'reference', 'node24')],
+    ['the sample game', ['games/demo/rooms/x.ts'], gates('coverage', 'e2e', 'reference', 'node26', 'windows')],
+    ['the reference chapter', ['games/reference/index.ts'], gates('coverage', 'reference', 'node26')],
+    ['the hero choice example', ['games/heroes/e2e.mjs'], gates('coverage', 'reference', 'node26')],
+    ['the routes example', ['games/routes/e2e.mjs'], gates('coverage', 'reference', 'node26')],
     [
       'the template',
       ['games/_template/index.ts'],
-      gates('coverage', 'secondGame', 'freshInstall', 'upgrade', 'node24', 'windows'),
+      gates('coverage', 'secondGame', 'freshInstall', 'upgrade', 'node26', 'windows'),
     ],
-    ['a golden save', ['tests/fixtures/saves/4.1.8.json'], gates('coverage', 'upgrade', 'node24', 'windows')],
+    ['a golden save', ['tests/fixtures/saves/4.1.8.json'], gates('coverage', 'upgrade', 'node26', 'windows')],
     ['the PWA e2e', ['scripts/e2e-pwa.mjs'], gates('e2e', 'pwaFirefox')],
     ['the e2e driver', ['scripts/e2e.mjs'], gates('e2e', 'reference', 'secondGame')],
     ['a visual reference', ['tests/visual/demo/hall.png'], gates('e2e', 'reference')],
@@ -104,17 +104,17 @@ describe('the plan of a change', () => {
     [
       'the docs the Studio and the MCP server read',
       ['tools/wiki/docs-load.ts'],
-      gates('coverage', 'node24', 'windows', 'secondGame', 'freshInstall', 'upgrade', 'reference'),
+      gates('coverage', 'node26', 'windows', 'secondGame', 'freshInstall', 'upgrade', 'reference'),
     ],
     [
       'a doc and the engine',
       ['wiki/en/create.rooms.md', 'src/engine/dom/director.ts'],
-      gates('coverage', 'e2e', 'reference', 'node24', 'windows'),
+      gates('coverage', 'e2e', 'reference', 'node26', 'windows'),
     ],
     [
       'a golden save opens coverage',
       ['tests/fixtures/saves/demo-4.5.3.json'],
-      gates('coverage', 'upgrade', 'node24', 'windows'),
+      gates('coverage', 'upgrade', 'node26', 'windows'),
     ],
     // A test can lift a file above its floor: the strict ratchet must see it on the pull request, not on main (4.7.3,
     // #520). #425 changed tests, docs and the mutation sets only; main failed in `coverage` after its merge.
@@ -134,7 +134,7 @@ describe('the plan of a change', () => {
     ],
     // A floor out of vite.config.ts (4.6.0, #405): the run under coverage holds it, nothing else reads it.
     ['a coverage floor', ['tests/coverage-floors.json'], gates('coverage')],
-    ['the Windows launcher', ['scripts/start.mjs'], gates('coverage', 'node24', 'windows')],
+    ['the Windows launcher', ['scripts/start.mjs'], gates('coverage', 'node26', 'windows')],
     ['a release tool', ['tools/release/ship.mjs', 'tools/mutate.ts'], []],
     // The nightly's late-start guard (4.5.6, #372): read by nightly.yml only.
     ['the schedule guard', ['tools/schedule-guard.ts'], []],
@@ -143,13 +143,13 @@ describe('the plan of a change', () => {
     [
       'an authoring tool',
       ['tools/validate.ts'],
-      gates('coverage', 'node24', 'windows', 'secondGame', 'freshInstall', 'upgrade', 'reference'),
+      gates('coverage', 'node26', 'windows', 'secondGame', 'freshInstall', 'upgrade', 'reference'),
     ],
-    ['the audio pipeline', ['tools/audio/compose.py'], gates('coverage', 'e2e', 'reference', 'node24')],
+    ['the audio pipeline', ['tools/audio/compose.py'], gates('coverage', 'e2e', 'reference', 'node26')],
     [
       'two parts at once: the union',
       ['bridge/src/store.ts', 'tests/visual/demo/hall.png'],
-      gates('coverage', 'reality', 'freshInstall', 'node24', 'windows', 'e2e', 'reference'),
+      gates('coverage', 'reality', 'freshInstall', 'node26', 'windows', 'e2e', 'reference'),
     ],
   ];
   for (const [name, files, want] of table)
@@ -270,7 +270,7 @@ describe('ci.yml and the plan', () => {
     for (const id of [
       'check',
       'coverage',
-      'node-24',
+      'node-26',
       'reality-xcheck',
       'fresh-install',
       'upgrade',

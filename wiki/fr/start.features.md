@@ -85,7 +85,7 @@ Mesuré sur le commit de la release par les vérifications automatiques (`npm ru
 README) :
 
 > [!MEASURE id=in-numbers]
-> 2945 déclarations de tests unitaires, lancées sous Node 22 et 24, avec des planchers de couverture et des tests de
+> 2945 déclarations de tests unitaires, lancées sous Node 22 et 26, avec des planchers de couverture et des tests de
 > mutation bloquants ; le jeu de référence prouvé en 288 états ; la première visite du joueur à 136 Ko de JavaScript
 > compressé.
 > - date: 2026-10-22

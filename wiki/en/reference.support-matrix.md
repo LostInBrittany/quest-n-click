@@ -13,7 +13,7 @@ each product surface, five statuses kept apart. What "stable" and "experimental"
 Since 4.1.9 CI runs every row below on `main` and on every tag. A pull request runs the fast tier (lint, types, the
 unit suite, the sample game's build and proof) and only the rows its change can affect, as
 [`tools/ci-plan.ts`](../../tools/ci-plan.ts) classifies the diff: a docs-only pull request opens no browser, no Windows
-runner and no Node 24 ([contribute.ci](contribute.ci.md)).
+runner and no Node 26 ([contribute.ci](contribute.ci.md)).
 
 | | Checked by CI (on `main` and tags; on a pull request when its change can affect it) | Checked by people (not yet done) |
 |---|---|---|
@@ -21,7 +21,7 @@ runner and no Node 24 ([contribute.ci](contribute.ci.md)).
 | Player, desktop | Chromium, mouse and keyboard | — |
 | Player, screen reader | axe-core on every screen (not a WCAG claim) | a VoiceOver or NVDA pass |
 | Firefox | the PWA only: install, update, reinstall, offline (`npm run e2e:pwa`, the `pwa-firefox` job); its worker's occasional refusal of one cached image offline is reported by the job, not counted | Firefox offline on a real machine; nothing else claimed |
-| Node | 22.12 or newer: 22 and 24 on Ubuntu; macOS for the maintainer's daily use | — |
+| Node | 22.12 or newer: 22 and 26 on Ubuntu; macOS for the maintainer's daily use | — |
 | Windows | a `windows-latest` job (4.1.8; on a pull request, when code changed): `doctor`, the type checks, the unit suite but six files that assume POSIX (file modes, `/` in paths; named in `ci.yml`) and, since 4.1.9, the Telnet and SSH tests, and, since 4.2.1, the Studio Server's processing worker and its previews (Linux only), `build`, the production server answering | `npm run dev` and the Studio on Windows; the six test files, ported |
 | Python | optional: the art tools and the audio pipeline, Pillow, NumPy, SciPy pinned in `requirements.txt` | — |
 | Reality Bridge | Node 22.12+, Chromium and WebKit e2e, a Rust cross-check of the protocol (`SignalV2` included) | a Bridge behind HTTPS with a real connector |
@@ -51,8 +51,8 @@ surface shows the same five statuses in its header.
 ### The content format and its tools
 
 - Contract: **stable** (`content-format`).
-- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 24 on Ubuntu; Windows (windows-latest): the unit suite but six POSIX files.
-- Automated checks: ci:plan gates `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`; CI and candidate jobs `check`, `coverage`, `second-game`, `upgrade`; test files [`tests/validate-stage.test.ts`](../../tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](../../tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](../../tests/hero-choice.test.ts).
+- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 26 on Ubuntu; Windows (windows-latest): the unit suite but six POSIX files.
+- Automated checks: ci:plan gates `node26`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`; CI and candidate jobs `check`, `coverage`, `second-game`, `upgrade`; test files [`tests/validate-stage.test.ts`](../../tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](../../tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](../../tests/hero-choice.test.ts).
 - Checks by people (states from [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md)):
   - `heroes-two-languages`: not run yet, [#237](https://github.com/Quest-n-Click/quest-n-click/issues/237).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
@@ -62,8 +62,8 @@ surface shows the same five statuses in its header.
 ### The public API
 
 - Contract: **stable** (`public-api`).
-- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 24 on Ubuntu.
-- Automated checks: ci:plan gates `node24`, `freshInstall`; CI and candidate jobs `check`, `external-consumer`; test files [`tests/api-surface.test.ts`](../../tests/api-surface.test.ts), [`tests/api-doc.test.ts`](../../tests/api-doc.test.ts).
+- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 26 on Ubuntu.
+- Automated checks: ci:plan gates `node26`, `freshInstall`; CI and candidate jobs `check`, `external-consumer`; test files [`tests/api-surface.test.ts`](../../tests/api-surface.test.ts), [`tests/api-doc.test.ts`](../../tests/api-doc.test.ts).
 - Checks by people: none asked.
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -166,7 +166,7 @@ surface shows the same five statuses in its header.
 ### The package archives and their install
 
 - Contract: **stable** (`archives-install`).
-- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Installed outside the repository on Ubuntu (Node 22 and 24), macOS and Windows.
+- Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Installed outside the repository on Ubuntu (Node 22, 24 and 26), macOS and Windows.
 - Automated checks: ci:plan gates `freshInstall`; CI and candidate jobs `external-consumer`, `fresh-install`; test files [`tests/pack-locks.test.ts`](../../tests/pack-locks.test.ts).
 - Checks by people (states from [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md)):
   - `archive-human-install`: not run yet, [#75](https://github.com/Quest-n-Click/quest-n-click/issues/75).

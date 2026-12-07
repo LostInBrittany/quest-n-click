@@ -1219,7 +1219,7 @@ The CHANGELOG and LOG fragments of a branch (`changes/<slug>.md`, `<slug>.log.md
 
 #### `npm run ci:plan`
 
-Which of CI's heavier jobs a change needs (4.1.9, `tools/ci-plan.ts`): each changed file classified by the first rule that matches, one line of JSON (a boolean per gate: node24, e2e, reference, reality, pwaFirefox, windows, secondGame, freshInstall, upgrade, auditDeps), and since 4.5.0 `docs` with `docsPages`, the wiki pages whose `sources` the change touches; the workflow, the plan, a shared configuration, the engine's core and a path no rule knows run everything; read-only.
+Which of CI's heavier jobs a change needs (4.1.9, `tools/ci-plan.ts`): each changed file classified by the first rule that matches, one line of JSON (a boolean per gate: node26, e2e, reference, reality, pwaFirefox, windows, secondGame, freshInstall, upgrade, auditDeps), and since 4.5.0 `docs` with `docsPages`, the wiki pages whose `sources` the change touches; the workflow, the plan, a shared configuration, the engine's core and a path no rule knows run everything; read-only.
 
 - Runs: `tsx tools/ci-plan.ts`
 - Usage: `npm run ci:plan [-- --base=origin/main | --files=a,b | --all]`

@@ -1,0 +1,98 @@
+{
+  "format": "quest-n-click-docs-acks",
+  "version": 1,
+  "pairs": {
+    "contribute.ci#job-failed": {
+      "enHash": "6abb61d187edf45522db2518a294ea07916628b6859fdf1df8bc58cde1ab4251",
+      "frHash": "5ce8a731d90656684b1f0ec781c4dbaa12a1c537b2156c8c461aeaa3efd1a651",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "contribute.ci#the-plan": {
+      "enHash": "6999189255bb839ef17e2e35a95102ff1764cdeadebf36e57ed03facbb96900a",
+      "frHash": "8ca02a38e189f06e92abd86c04194d5904776ea535e211e624942b43a2349cc2",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "contribute.ci#tiers": {
+      "enHash": "e924ea3336b3a7c1ecae55425d0f8eeb2e5ef8bee30b574f88779e1aac39365c",
+      "frHash": "95dbd22224d6d18cfb5e13df147ab39b066272872036bb83d9a660c56ca97870",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "contribute.npm-packages#how-it-is-checked": {
+      "enHash": "abdb89c08704f2f18200a7218a830598aa8d745b676e92cbf6118457797496e4",
+      "frHash": "b52835c013ff60854085363c906cdc4a8dcaf2740afe900ec4e4e292e3a36084",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "contribute.which-tests#suites": {
+      "enHash": "c4a47216c2374b7fc7307a18278026d6de41115c9cbb22ed4045aebe2e911fd0",
+      "frHash": "d6c88dc0e2652395bf814f46a2386be93d9657c1f9c5376ab97594f8217e4f8e",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "install.requirements#node": {
+      "enHash": "e1070f44d55a2803a8dfa2f41d37437a524f37eeacf0af9f45c70c0b7480b949",
+      "frHash": "d4398e1a534c8acdd0e6421e8e058991aea8caf74de08ecc127bc4028598d97f",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "reference.npm-scripts#ci-plan": {
+      "enHash": "1e63e5a71f8a007f1e8671486fac8573ea6581d49db5fee8b65868996066d623",
+      "frHash": "688bf3f4bb6bcd7db4e5250acae004e1769579c5214f4c5aeef149a751cf91f2",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "reference.support-matrix#archives-install": {
+      "enHash": "28beed3172de403b18e1837fdf6ad96b3f852da726038c9d8581b51bd676cd79",
+      "frHash": "1ddb008e13770bb0fab9a49cf69000590a60de7441d73c1b2a7e74b581835a2e",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "reference.support-matrix#content-format": {
+      "enHash": "5a4827b7a11b75b9b22d1c2cef340e3b975a42200ee68865d63c5f6b26e21ffb",
+      "frHash": "67c83556bfb1f250561ea2b7d35fe0b55ed852bb563d5d81eaf6bbeae9ed7c76",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "reference.support-matrix#matrix": {
+      "enHash": "b07af5c61e3b94e65f2fc77add7bb0e660a86486fe4fc527a692b49084f5c921",
+      "frHash": "ff530a39b59b7445eb130762cac0de3717806dd73d03d5de08d27882ff3e906c",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "reference.support-matrix#public-api": {
+      "enHash": "f521fa007b874b97309c011b2c97567ee5eaaa04205ee31ff674fad08421ba40",
+      "frHash": "ab24a71729ad9f8987dbcd1aeb716c57a874205a3f71a3449bd60517b7070df4",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "start.features#in-numbers": {
+      "enHash": "0f1997ea6f6e41bfa0c18c8f0a46873acf5280c8d75d685e21b2f63c038501e9",
+      "frHash": "9a134cd7f1e0948df3d17eeabe4d47f69439bbb0ff1f694d1a7ebda90d7a3d2b",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    },
+    "start.stability#surfaces": {
+      "enHash": "1932a7126e312877b1fb7667df7d05625b069d04ce44639b0bbd770214783a79",
+      "frHash": "962175725a7db00168a02d339f1854fd7389a941667ccbe9c2fb887b13419a9b",
+      "reviewers": [
+        { "name": "Claude Opus 5.5", "kind": "ai", "relation": "author", "date": "2026-12-07" }
+      ]
+    }
+  },
+  "claims": {}
+}

@@ -36,8 +36,9 @@ building a game still run on 22.12.
 
 ### Checked by
 
-CI runs Node 22 and 24 on Ubuntu, and installs the release archives on Ubuntu, macOS and Windows with Node 22 (and
-Ubuntu with Node 24), in the candidate's `external-consumer` job.
+CI runs Node 22 and 26 on Ubuntu, and installs the release archives on Ubuntu, macOS and Windows with Node 22 (and
+Ubuntu with Node 24 and 26), in the candidate's `external-consumer` job. Node 22 is the floor until its end of life
+(April 2027); Node 26 is the current LTS, the one a new install from nodejs.org gets.
 
 > [!LIMIT id=doctor-node-major]
 > `doctor` only checks that Node's major version is 22 or more: it passes Node 22.0 to 22.11, which the engine does not
