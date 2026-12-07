@@ -79,7 +79,7 @@ feature promises, and how far it is proven: [Stability and support](start.stabil
 Measured on the release commit by the automated gates (`npm run quality:baseline` writes them into the READMEs):
 
 > [!MEASURE id=in-numbers]
-> 2945 unit test declarations, run on Node 22 and 24, with coverage floors and gated mutation testing; the reference
+> 2945 unit test declarations, run on Node 22 and 26, with coverage floors and gated mutation testing; the reference
 > game proved in 288 states; the player's first visit at 136 KB of JavaScript, gzipped.
 > - date: 2026-10-22
 > - version: 4.4.0

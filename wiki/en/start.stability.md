@@ -48,8 +48,8 @@ Contract status and checks from `docs/dev/contracts.json` (as of 4.4.0, 23 Octob
 
 | Surface | Contract | What SUPPORT promises (D38) | Verified by CI on | Checks (CI jobs) | People's passes (issue), state at 4.4.0 |
 |---|---|---|---|---|---|
-| The content format and its tools | stable | Stable | Node 22 and 24 on Ubuntu; Windows: the unit suite but six POSIX files | check, coverage, second-game, upgrade | `heroes-two-languages` (#237): not run |
-| The public API | stable | Stable, under SemVer | Node 22 and 24 on Ubuntu | check, external-consumer | none |
+| The content format and its tools | stable | Stable | Node 22 and 26 on Ubuntu; Windows: the unit suite but six POSIX files | check, coverage, second-game, upgrade | `heroes-two-languages` (#237): not run |
+| The public API | stable | Stable, under SemVer | Node 22 and 26 on Ubuntu | check, external-consumer | none |
 | The player (DOM painter) | stable | Limited until its passes: phones and screen readers | Chromium on the desktop, mouse and keyboard; Chromium and WebKit at a phone's size, touch and keyboard (emulated); axe-core on every screen (not a WCAG claim) | e2e | `phone-both-renderers` (#83), `code-wheel-human` (#78), `blind-playtesters` (#76): not run |
 | The Canvas painter | experimental | Experimental | Chromium, the same game drawn and played | e2e | `phone-both-renderers` (#83): not run |
 | The installed game (PWA) and offline play | stable | Stable on desktop Chromium; limited on Safari and Firefox (the PWA only) | Chromium, WebKit and Firefox: installed, updated after a durable save, reinstalled; offline in Chromium and Firefox | e2e, pwa-firefox | `safari-ios-offline-update` (#86), `firefox-real-offline` (#80): not run |
@@ -58,7 +58,7 @@ Contract status and checks from `docs/dev/contracts.json` (as of 4.4.0, 23 Octob
 | The connectors (email, Telnet, SSH, Open Badges) | experimental | Experimental | Node 22 on Ubuntu (Telnet and SSH not on Windows) | connectors, connector-archive-e2e | `connectors-real-security` (#79): not run |
 | Speedrun and Remix | stable | Limited until their passes | Replays in four runtimes (cross-runtime) | cross-runtime, e2e | `runs-real-players` (#85), `run-resume-power-cycle` (#84), `mystery-deployed` (#82), `livesplit-obs` (#81), `code-wheel-human` (#78): not run |
 | Voices and music | stable | Limited until their pass | The music director in Chromium and WebKit | e2e | `voices-listening` (#87): not run |
-| The package archives and their install | stable | Limited until a person installs them | Installed outside the repository on Ubuntu (Node 22 and 24), macOS and Windows | external-consumer, fresh-install | `archive-human-install` (#75): not run |
+| The package archives and their install | stable | Limited until a person installs them | Installed outside the repository on Ubuntu (Node 22, 24 and 26), macOS and Windows | external-consumer, fresh-install | `archive-human-install` (#75): not run |
 | The local Studio | stable | Partial on Windows | Chromium end to end (the Studio's checks); Windows: the unit suite only | e2e, windows | `studio-hero-matrix` (#238): not run |
 | The Studio Server (hosted team Studio) | experimental | Experimental as a whole | Postgres, S3 and Keycloak in CI; Chromium and Firefox (job `studio-hosted`); WebKit on macOS, by hand only | studio-hosted, studio-install-smoke | `studio-hosted` (#149), `studio-collab` (#150), `studio-preview` (#166), `studio-assets-hosted` (#167), `studio-mcp-remote` (#196), `studio-oidc-generic` (#197): not run |
 | The documentation (this wiki, its bundle, its search) | experimental | Experimental, from 4.5.0 | `npm run wiki -- check` and the acceptance questions; the bundle read through MCP from a project installed outside the repository | check, external-consumer | `docs-beginner-reader`: asked from 4.5.0 |

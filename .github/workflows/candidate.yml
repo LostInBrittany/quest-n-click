@@ -489,7 +489,7 @@ jobs:
           if-no-files-found: error
           overwrite: true
   # Those very archives installed outside the repository (scripts/external-consumer.mjs): Ubuntu, macOS and Windows on
-  # Node 22, Ubuntu on Node 24 too; a game of the previous release (4.1.17 on Node 24) moved to them, the Bridge (SQLite, and Postgres on Ubuntu) and a
+  # Node 22, Ubuntu on Node 24 and 26 too; a game of the previous release (4.1.17 on Node 24) moved to them, the Bridge (SQLite, and Postgres on Ubuntu) and a
   # connector scenario from their own archives.
   external-consumer:
     needs: [target, pack]
@@ -499,8 +499,11 @@ jobs:
         include:
           # The older engine a game is created on (#534): the previous release on three systems, resolved at run time
           # as upgrade-check resolves it, and 4.1.17 on Node 24 for the long path; each checked against its release's sums.
+          # Node 26 (the LTS since October 2026, what a new user installs) takes the short path a studio takes from the
+          # previous release; without Postgres, which the Node 22 line on Ubuntu already proves.
           - { os: ubuntu-24.04, node: 22, pg: true, from: previous }
           - { os: ubuntu-24.04, node: 24, pg: false, from: 4.1.17 }
+          - { os: ubuntu-24.04, node: 26, pg: false, from: previous }
           - { os: macos-15, node: 22, pg: false, from: previous }
           - { os: windows-2025, node: 22, pg: false, from: previous }
     runs-on: ${{ matrix.os }}

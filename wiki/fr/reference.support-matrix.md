@@ -14,7 +14,7 @@ expliqué dans [start.stability](start.stability.md) ; comment se déroule la pa
 Depuis la 4.1.9, la CI exécute chaque ligne ci-dessous sur `main` et sur chaque tag. Une pull request exécute le niveau
 rapide (lint, types, la suite unitaire, le build et la preuve du jeu d'exemple) et seulement les lignes que son
 changement peut toucher, selon le classement du diff par [`tools/ci-plan.ts`](../../tools/ci-plan.ts) : une pull
-request de docs seules n'ouvre aucun navigateur, aucun runner Windows ni Node 24 ([contribute.ci](contribute.ci.md)).
+request de docs seules n'ouvre aucun navigateur, aucun runner Windows ni Node 26 ([contribute.ci](contribute.ci.md)).
 
 | | Vérifié par la CI (sur `main` et les tags ; sur une pull request quand son changement peut le toucher) | Vérifié par des personnes (pas encore fait) |
 |---|---|---|
@@ -22,7 +22,7 @@ request de docs seules n'ouvre aucun navigateur, aucun runner Windows ni Node 24
 | Joueur, bureau | Chromium, souris et clavier | — |
 | Joueur, lecteur d'écran | axe-core sur chaque écran (pas une conformité WCAG) | une passe VoiceOver ou NVDA |
 | Firefox | la PWA seulement : installation, mise à jour, réinstallation, hors ligne (`npm run e2e:pwa`, le job `pwa-firefox`) ; le refus occasionnel par son worker d'une image en cache hors ligne est signalé par le job, pas compté | Firefox hors ligne sur une vraie machine ; rien d'autre de promis |
-| Node | 22.12 ou plus : 22 et 24 sur Ubuntu ; macOS pour l'usage quotidien du mainteneur | — |
+| Node | 22.12 ou plus : 22 et 26 sur Ubuntu ; macOS pour l'usage quotidien du mainteneur | — |
 | Windows | un job `windows-latest` (4.1.8 ; sur une pull request, quand du code a changé) : `doctor`, les types, la suite unitaire moins six fichiers qui supposent POSIX (modes de fichier, `/` dans les chemins ; nommés dans `ci.yml`) et, depuis 4.1.9, les tests Telnet et SSH, et, depuis 4.2.1, l'application de traitement du Studio Server et ses prévisualisations (Linux seulement), `build`, le serveur de production qui répond | `npm run dev` et le Studio sous Windows ; les six fichiers de tests, portés |
 | Python | optionnel : les outils d'image et le pipeline audio, Pillow, NumPy, SciPy épinglés dans `requirements.txt` | — |
 | Reality Bridge | Node 22.12+, e2e Chromium et WebKit, une contre-vérification Rust du protocole (`SignalV2` compris) | un Bridge derrière HTTPS avec un vrai connecteur |
@@ -54,8 +54,8 @@ dans son en-tête.
 ### Le format du contenu et ses outils
 
 - Contrat : **stable** (`content-format`).
-- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu ; Windows (windows-latest) : la suite unitaire moins six fichiers POSIX.
-- Vérifications automatiques : gates de ci:plan `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference` ; jobs de CI et du candidat `check`, `coverage`, `second-game`, `upgrade` ; fichiers de test [`tests/validate-stage.test.ts`](../../tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](../../tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](../../tests/hero-choice.test.ts).
+- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Node 22 et 26 sous Ubuntu ; Windows (windows-latest) : la suite unitaire moins six fichiers POSIX.
+- Vérifications automatiques : gates de ci:plan `node26`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference` ; jobs de CI et du candidat `check`, `coverage`, `second-game`, `upgrade` ; fichiers de test [`tests/validate-stage.test.ts`](../../tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](../../tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](../../tests/hero-choice.test.ts).
 - Vérifications par des personnes (états lus dans [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md)) :
   - `heroes-two-languages` : pas encore faite, [#237](https://github.com/Quest-n-Click/quest-n-click/issues/237).
 - Limites connues : les blocs `[!LIMIT]` des pages qui nomment cette surface dans le manifeste (`surfaces`).
@@ -65,8 +65,8 @@ dans son en-tête.
 ### L'API publique
 
 - Contrat : **stable** (`public-api`).
-- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu.
-- Vérifications automatiques : gates de ci:plan `node24`, `freshInstall` ; jobs de CI et du candidat `check`, `external-consumer` ; fichiers de test [`tests/api-surface.test.ts`](../../tests/api-surface.test.ts), [`tests/api-doc.test.ts`](../../tests/api-doc.test.ts).
+- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Node 22 et 26 sous Ubuntu.
+- Vérifications automatiques : gates de ci:plan `node26`, `freshInstall` ; jobs de CI et du candidat `check`, `external-consumer` ; fichiers de test [`tests/api-surface.test.ts`](../../tests/api-surface.test.ts), [`tests/api-doc.test.ts`](../../tests/api-doc.test.ts).
 - Vérifications par des personnes : aucune demandée.
 - Limites connues : les blocs `[!LIMIT]` des pages qui nomment cette surface dans le manifeste (`surfaces`).
 
@@ -169,7 +169,7 @@ dans son en-tête.
 ### Les archives des paquets et leur installation
 
 - Contrat : **stable** (`archives-install`).
-- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Installées hors du dépôt sous Ubuntu (Node 22 et 24), macOS et Windows.
+- Environnements vérifiés par la CI (matrice de support de 4.4.0, 2026-10-23) : Installées hors du dépôt sous Ubuntu (Node 22, 24 et 26), macOS et Windows.
 - Vérifications automatiques : gates de ci:plan `freshInstall` ; jobs de CI et du candidat `external-consumer`, `fresh-install` ; fichiers de test [`tests/pack-locks.test.ts`](../../tests/pack-locks.test.ts).
 - Vérifications par des personnes (états lus dans [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md)) :
   - `archive-human-install` : pas encore faite, [#75](https://github.com/Quest-n-Click/quest-n-click/issues/75).
